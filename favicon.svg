@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Anderson Talent Advisory">
+  <rect width="64" height="64" fill="#241c16"/>
+  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#8b2e2a" stroke-width="1.5"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#f6efe3">EA</text>
+</svg>

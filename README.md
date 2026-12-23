@@ -1,41 +1,45 @@
-# Anderson Talent Advisory - Liquid Light Website
+# Anderson Talent Advisory: Specialty Coffee Shop Edition
 
-Plain static HTML, CSS, and modern JavaScript resume website for Ezra Anderson (Anderson Talent Advisory), with an interactive Three.js liquid-glass sculpture and zero build or compilation step.
+A warm, tactile boutique coffee shop redesign of Ezra Anderson's recruiting website. Plain HTML, CSS, and modern JavaScript. No build step, no paid services, no dependencies.
 
-## File Structure
+## Files
 
-- `index.html` - Semantic page markup, floating glass navigation, experience disclosure rows, contact section, and pinned Three.js import map.
-- `styles.css` - Liquid Light palette (`#F7F9FE` base, `#171923` primary text, `#50596B` secondary text), glass surfaces, `@supports not (backdrop-filter: ...)` fallbacks, responsive layouts, and reduced-motion rules.
-- `main.js` - Navigation, mobile disclosure menu, section reveal, prismatic pointer highlight, `Reduce effects` preference persistence, contact hydration, and dynamic `scene.js` loader with failure fallback.
-- `scene.js` - Interactive 3D interlocking glass ribbon sculpture built with Three.js `MeshPhysicalMaterial` (`transmission`, `thickness`, `ior`, `dispersion`, `iridescence`, `opacity: 1`), `RoomEnvironment` + `PMREMGenerator`, artistic soft floor glow, demand-based rendering, and touch-safe horizontal drag gestures.
-- `site-config.js` - Editable contact and optional link configuration (empty optional links stay hidden).
-- `assets/glass-fallback.svg` - Static art-directed SVG fallback matching the interlocking glass ribbon silhouette when WebGL or CDN modules are unavailable.
-- `.nojekyll` - Disables Jekyll processing on GitHub Pages.
+- `index.html`: page structure and all copy
+- `styles.css`: coffee shop design system (oat paper, espresso ink, crema copper, letterboard panels)
+- `main.js`: menu drawer, tabs, letterboard toggle, filters, copy buttons, scroll progress, reveals
+- `favicon.svg`: espresso cup mark
+- `.nojekyll`: lets GitHub Pages serve files as-is
 
-## Dependencies & Fonts
-
-- **Three.js**: Pinned to `0.170.0` via jsDelivr in `index.html` import map:
-  - `three`: `https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js`
-  - `three/addons/`: `https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/`
-- **Fonts**:
-  - `Plus Jakarta Sans` (SIL Open Font License 1.1) and `Newsreader` italic (SIL Open Font License 1.1) loaded via Google Fonts with `display=swap` and clean system sans-serif / serif fallbacks so typography remains readable offline.
-
-## Local Preview
-
-Because the site uses ES modules and an import map, preview it over a local HTTP server (do not open `index.html` via `file://`):
+## Preview locally
 
 ```bash
+cd coffee-shop-site
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` in your browser.
+Then open http://localhost:8000/ . All asset paths are relative (`./`), so the site also works from a project subpath such as `/anderson-talent-advisory/`.
 
-To test project-subpath hosting (matching GitHub Pages project URLs), place the folder inside a parent directory as `anderson-talent-advisory/` and serve the parent directory, then open `http://localhost:8000/anderson-talent-advisory/`.
+## Publish on GitHub Pages
 
-## GitHub Pages Publishing
+1. Put these files at the root of the public repository (`index.html` at the top level).
+2. In the repository, open Settings > Pages.
+3. Choose "Deploy from a branch", branch `main`, folder `/(root)`, then save.
 
-1. Extract the website ZIP and confirm `index.html` is at the top level.
-2. Upload all files and folders (`index.html`, `styles.css`, `main.js`, `scene.js`, `site-config.js`, `.nojekyll`, `README.md`, and `assets/glass-fallback.svg`) to your GitHub repository's `main` branch with the folder structure intact.
-3. In your repository, go to **Settings > Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select **main**, and set the folder to **/(root)**.
-5. Click **Save** and wait for the GitHub Pages workflow to publish the live link.
+## Sections
+
+- The Counter / Welcome In (hero with animated pour-over and cup illustration, House Specials letterboard, current assignment ticket)
+- House Menu (five capability pours) and the 0-to-1 Hiring Engine letterboard (Cold Start vs. Dialed In)
+- The Practice
+- The Roast Log (filterable track record with tasting notes)
+- On the Board (role playbook menu with filters)
+- The Listening Bar and Screening Room (Video Version and Career Journey Podcast, both Coming Soon)
+- Grab a Coffee (contact counter with copy buttons)
+
+Motion respects `prefers-reduced-motion`. Content stays visible if JavaScript is unavailable.
+
+## Coffee details
+
+- Custom coffee-cup cursor on desktop pointers, with a tilted, steaming cup on links, buttons, and controls (falls back to `auto` / `pointer`).
+- Clear glass coffee pot loading overlay: fills over about 1.5 seconds on first load, then fades out. Clicking a main navigation link plays a quicker mini-fill (about 0.65 seconds) before gliding to the section. "Replay Brew" in the footer plays it again.
+- The overlay is hidden when JavaScript is off, hidden and skipped under `prefers-reduced-motion`, and marked `aria-hidden` so screen readers ignore it.
+- The hero mug has rising steam curls that stay still under `prefers-reduced-motion`.

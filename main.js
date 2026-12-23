@@ -1,448 +1,363 @@
-import { siteConfig } from "./site-config.js";
+/* Anderson Talent Advisory: coffee shop interactions (no dependencies) */
+(function () {
+  "use strict";
 
-const docEl = document.documentElement;
-const STORAGE_KEY = siteConfig.motion?.storageKey || "ata-liquid-light-reduce-effects";
+  var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduceMotion = reduceQuery.matches;
 
-/* ==========================================================================
-   Safe Storage Helpers
-   ========================================================================== */
+  /* ---------- mobile menu ---------- */
+  var navToggle = document.querySelector(".nav-toggle");
+  var siteNav = document.getElementById("site-nav");
+  var toggleLabel = navToggle ? navToggle.querySelector(".nav-toggle-label") : null;
 
-function readStoredPreference() {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === "true") return true;
-    if (raw === "false") return false;
-  } catch {
-    // Storage may be unavailable in private browsing or restricted contexts.
+  function setNavOpen(open, returnFocus) {
+    if (!navToggle || !siteNav) return;
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (toggleLabel) toggleLabel.textContent = open ? "Close" : "Menu";
+    siteNav.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+    if (!open && returnFocus) navToggle.focus();
   }
-  return null;
-}
 
-function writeStoredPreference(value) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, String(Boolean(value)));
-  } catch {
-    // Ignore storage write failures cleanly.
+  if (navToggle) {
+    navToggle.addEventListener("click", function () {
+      setNavOpen(navToggle.getAttribute("aria-expanded") !== "true");
+    });
   }
-}
-
-/* ==========================================================================
-   Motion & Reduce Effects Preference
-   ========================================================================== */
-
-const reducedMotionMedia =
-  typeof window.matchMedia === "function"
-    ? window.matchMedia("(prefers-reduced-motion: reduce)")
-    : { matches: false, addEventListener: null, addListener: null };
-
-let userOverride = readStoredPreference();
-let reduceEffects = userOverride !== null ? userOverride : Boolean(reducedMotionMedia.matches);
-let sceneController = null;
-
-const toggleButtons = [
-  document.getElementById("reduce-effects-toggle"),
-  document.getElementById("mobile-reduce-effects-toggle"),
-].filter(Boolean);
-
-function syncReduceEffectsUI() {
-  docEl.classList.toggle("reduce-effects", reduceEffects);
-  for (const btn of toggleButtons) {
-    btn.setAttribute("aria-pressed", String(reduceEffects));
-    const label = btn.querySelector(".toggle-label");
-    if (label) {
-      label.textContent = reduceEffects ? "Effects reduced" : "Reduce effects";
+  if (siteNav) {
+    siteNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setNavOpen(false); });
+    });
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && navToggle && navToggle.getAttribute("aria-expanded") === "true") {
+      setNavOpen(false, true);
     }
-  }
-  if (reduceEffects) {
-    resetPrismaticLight();
-    revealAllImmediately();
-  }
-  if (sceneController && typeof sceneController.setReducedMotion === "function") {
-    sceneController.setReducedMotion(reduceEffects);
-  }
-}
-
-for (const btn of toggleButtons) {
-  btn.addEventListener("click", () => {
-    reduceEffects = !reduceEffects;
-    userOverride = reduceEffects;
-    writeStoredPreference(reduceEffects);
-    syncReduceEffectsUI();
   });
-}
+  document.addEventListener("click", function (event) {
+    if (!siteNav || !navToggle || navToggle.getAttribute("aria-expanded") !== "true") return;
+    if (!siteNav.contains(event.target) && !navToggle.contains(event.target)) setNavOpen(false);
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 1100) setNavOpen(false);
+  });
 
-function handleSystemMotionChange(event) {
-  if (userOverride === null) {
-    reduceEffects = Boolean(event.matches);
-    syncReduceEffectsUI();
-  }
-}
-
-if (typeof reducedMotionMedia.addEventListener === "function") {
-  reducedMotionMedia.addEventListener("change", handleSystemMotionChange);
-} else if (typeof reducedMotionMedia.addListener === "function") {
-  reducedMotionMedia.addListener(handleSystemMotionChange);
-}
-
-/* ==========================================================================
-   Hydrate Contact & Optional Links from site-config.js
-   ========================================================================== */
-
-function hydrateContactFromConfig() {
-  const { contact, brand } = siteConfig;
-  if (!contact) return;
-
-  const locationEl = document.getElementById("contact-location");
-  if (locationEl && brand?.location) {
-    locationEl.textContent = brand.location;
-  }
-
-  const emailCta = document.getElementById("contact-email-cta");
-  const emailLink = document.getElementById("contact-email-link");
-  const copyEmailBtn = document.getElementById("copy-email");
-  if (contact.email) {
-    const subject = encodeURIComponent(contact.emailSubject || "Conversation");
-    if (emailCta) emailCta.href = `mailto:${contact.email}?subject=${subject}`;
-    if (emailLink) {
-      emailLink.href = `mailto:${contact.email}`;
-      emailLink.textContent = contact.email;
-    }
-    if (copyEmailBtn) copyEmailBtn.dataset.copy = contact.email;
-  } else if (emailCta) {
-    emailCta.hidden = true;
+  /* ---------- generic tablist keyboard support ---------- */
+  function wireTabs(tabs, onSelect, orientation) {
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () { onSelect(index, false); });
+      tab.addEventListener("keydown", function (event) {
+        var next = null;
+        var prevKeys = orientation === "vertical" ? ["ArrowUp", "ArrowLeft"] : ["ArrowLeft", "ArrowUp"];
+        var nextKeys = orientation === "vertical" ? ["ArrowDown", "ArrowRight"] : ["ArrowRight", "ArrowDown"];
+        if (nextKeys.indexOf(event.key) !== -1) next = (index + 1) % tabs.length;
+        else if (prevKeys.indexOf(event.key) !== -1) next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        onSelect(next, true);
+      });
+    });
   }
 
-  const phoneCta = document.getElementById("contact-phone-cta");
-  const phoneLink = document.getElementById("contact-phone-link");
-  const copyPhoneBtn = document.getElementById("copy-phone");
-  if (contact.phoneHref && contact.phoneDisplay) {
-    if (phoneCta) {
-      phoneCta.href = `tel:${contact.phoneHref}`;
-      phoneCta.textContent = `Call ${contact.phoneDisplay}`;
-    }
-    if (phoneLink) {
-      phoneLink.href = `tel:${contact.phoneHref}`;
-      phoneLink.textContent = contact.phoneDisplay;
-    }
-    if (copyPhoneBtn) copyPhoneBtn.dataset.copy = contact.phoneDisplay;
-  } else if (phoneCta) {
-    phoneCta.hidden = true;
+  /* ---------- house menu tabs ---------- */
+  var capTabs = Array.prototype.slice.call(document.querySelectorAll(".tasting-tab"));
+  var capPanels = Array.prototype.slice.call(document.querySelectorAll(".tasting-panel"));
+  function selectCapability(index, focus) {
+    capTabs.forEach(function (tab, i) {
+      var active = i === index;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    capPanels.forEach(function (panel, i) {
+      var active = i === index;
+      panel.hidden = !active;
+      panel.classList.toggle("is-active", active);
+    });
+    if (focus && capTabs[index]) capTabs[index].focus();
   }
+  wireTabs(capTabs, selectCapability, "vertical");
 
-  const linkedinCta = document.getElementById("contact-linkedin-cta");
-  const linkedinLink = document.getElementById("contact-linkedin-link");
-  if (contact.linkedinUrl) {
-    if (linkedinCta) linkedinCta.href = contact.linkedinUrl;
-    if (linkedinLink) {
-      linkedinLink.href = contact.linkedinUrl;
-      linkedinLink.textContent = contact.linkedinLabel || contact.linkedinUrl;
-    }
-  } else if (linkedinCta) {
-    linkedinCta.hidden = true;
+  /* ---------- engine letterboard toggle ---------- */
+  var engine = document.querySelector(".engine");
+  var engineTabs = Array.prototype.slice.call(document.querySelectorAll(".engine-tab"));
+  var enginePanel = document.getElementById("engine-panel");
+  var engineKicker = document.getElementById("engine-kicker");
+  function selectEngine(index, focus) {
+    var tab = engineTabs[index];
+    if (!tab) return;
+    var view = tab.getAttribute("data-engine");
+    engineTabs.forEach(function (t, i) {
+      var active = i === index;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    if (engine) engine.setAttribute("data-view", view);
+    if (enginePanel) enginePanel.setAttribute("aria-labelledby", tab.id);
+    if (engineKicker) engineKicker.textContent = view === "baseline" ? "Cold Start: Baseline (Before Program)" : "Dialed In: With Ezra's Program";
+    document.querySelectorAll(".engine-value").forEach(function (node) {
+      node.textContent = node.getAttribute("data-" + view) || node.textContent;
+    });
+    document.querySelectorAll(".engine-bar").forEach(function (bar) {
+      var w = bar.getAttribute("data-" + view);
+      if (w) bar.style.setProperty("--w", w + "%");
+    });
+    if (focus) tab.focus();
   }
+  wireTabs(engineTabs, selectEngine, "horizontal");
+  if (engine) engine.setAttribute("data-view", "program");
 
-  const bookingCta = document.getElementById("contact-booking-cta");
-  if (bookingCta) {
-    if (contact.bookingUrl) {
-      bookingCta.href = contact.bookingUrl;
-      bookingCta.textContent = contact.bookingLabel || "Book a conversation";
-      bookingCta.hidden = false;
-    } else {
-      bookingCta.hidden = true;
-      bookingCta.removeAttribute("href");
-    }
-  }
+  /* ---------- roast log filters ---------- */
+  var roastPills = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var roastCards = Array.prototype.slice.call(document.querySelectorAll(".roast-card"));
+  var filterEmpty = document.getElementById("filter-empty");
+  roastPills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      var filter = pill.getAttribute("data-filter");
+      roastPills.forEach(function (p) {
+        var active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-pressed", String(active));
+      });
+      var shown = 0;
+      roastCards.forEach(function (card) {
+        var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+        var show = filter === "all" || tags.indexOf(filter) !== -1;
+        card.hidden = !show;
+        if (show) {
+          shown += 1;
+          card.classList.add("is-visible");
+        }
+      });
+      if (filterEmpty) filterEmpty.hidden = shown !== 0;
+    });
+  });
 
-  const resumeCta = document.getElementById("contact-resume-cta");
-  if (resumeCta) {
-    if (contact.resumeUrl) {
-      resumeCta.href = contact.resumeUrl;
-      resumeCta.textContent = contact.resumeLabel || "Download resume";
-      resumeCta.hidden = false;
-    } else {
-      resumeCta.hidden = true;
-      resumeCta.removeAttribute("href");
-    }
-  }
-}
+  /* ---------- role board filters ---------- */
+  var rolePills = Array.prototype.slice.call(document.querySelectorAll("[data-role-filter]"));
+  var boardItems = Array.prototype.slice.call(document.querySelectorAll(".board-item"));
+  rolePills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      var filter = pill.getAttribute("data-role-filter");
+      rolePills.forEach(function (p) {
+        var active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-pressed", String(active));
+      });
+      boardItems.forEach(function (item) {
+        var match = filter === "all" || item.getAttribute("data-role") === filter;
+        item.classList.toggle("is-dim", !match);
+        item.classList.toggle("is-match", filter !== "all" && match);
+      });
+    });
+  });
 
-hydrateContactFromConfig();
-
-/* ==========================================================================
-   Copy Buttons
-   ========================================================================== */
-
-function bindCopyButton(buttonId, statusId, label) {
-  const button = document.getElementById(buttonId);
-  const status = document.getElementById(statusId);
-  if (!button || !status) return;
-
-  let clearTimer = 0;
-  button.addEventListener("click", async () => {
-    const text = button.dataset.copy || "";
-    if (!text) return;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        status.textContent = `${label} copied`;
-      } else {
-        status.textContent = text;
-      }
-    } catch {
-      status.textContent = text;
-    }
-    window.clearTimeout(clearTimer);
-    clearTimer = window.setTimeout(() => {
-      status.textContent = "";
+  /* ---------- copy buttons + toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = 0;
+  function showToast(message) {
+    if (!toast) return;
+    toast.hidden = false;
+    toast.textContent = message;
+    toast.classList.remove("is-in");
+    void toast.offsetWidth;
+    if (!reduceMotion) toast.classList.add("is-in");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.hidden = true;
+      toast.textContent = "";
     }, 2400);
-  });
-}
-
-bindCopyButton("copy-email", "copy-email-status", "Email");
-bindCopyButton("copy-phone", "copy-phone-status", "Phone");
-
-/* ==========================================================================
-   Non-Modal Accessible Mobile Disclosure Menu
-   ========================================================================== */
-
-const menuToggle = document.getElementById("mobile-menu-toggle");
-const mobileMenu = document.getElementById("mobile-menu");
-
-function setMobileMenuOpen(isOpen, returnFocus = false) {
-  if (!menuToggle || !mobileMenu) return;
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-  mobileMenu.hidden = !isOpen;
-  if (!isOpen && returnFocus) {
-    menuToggle.focus();
   }
-}
 
-if (menuToggle && mobileMenu) {
-  menuToggle.addEventListener("click", () => {
-    const currentlyOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    setMobileMenuOpen(!currentlyOpen);
-  });
-
-  mobileMenu.addEventListener("click", (event) => {
-    const link = event.target.closest("a[href]");
-    if (link) {
-      setMobileMenuOpen(false);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
-      event.preventDefault();
-      setMobileMenuOpen(false, true);
-    }
-  });
-
-  document.addEventListener("click", (event) => {
-    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
-    const header = document.querySelector(".site-header");
-    if (header && !header.contains(event.target)) {
-      setMobileMenuOpen(false);
-    }
-  });
-}
-
-/* ==========================================================================
-   Section Reveal (IntersectionObserver once, <= 12px rise, ~400ms fade)
-   ========================================================================== */
-
-const revealNodes = Array.from(document.querySelectorAll(".reveal"));
-
-function revealAllImmediately() {
-  for (const node of revealNodes) {
-    node.classList.add("is-visible");
+  function fallbackCopy(value) {
+    var field = document.createElement("textarea");
+    field.value = value;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.left = "-9999px";
+    document.body.appendChild(field);
+    field.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    field.remove();
+    return ok;
   }
-}
 
-if ("IntersectionObserver" in window && !reduceEffects) {
-  docEl.classList.add("js-reveal-ready");
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      for (const entry of entries) {
+  function writeClipboard(value) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(value).catch(function () { fallbackCopy(value); });
+    }
+    fallbackCopy(value);
+    return Promise.resolve();
+  }
+
+  var copyButtons = Array.prototype.slice.call(document.querySelectorAll(".copy-btn"));
+  copyButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var value = button.getAttribute("data-copy");
+      var label = button.getAttribute("data-label") || "Details";
+      if (!value) return;
+      writeClipboard(value).then(function () {
+        copyButtons.forEach(function (b) { b.classList.remove("is-copied"); });
+        button.classList.add("is-copied");
+        showToast(label + " copied: " + value);
+        window.setTimeout(function () { button.classList.remove("is-copied"); }, 2400);
+      });
+    });
+  });
+
+  /* ---------- scroll progress + active nav ---------- */
+  var progress = document.querySelector(".scroll-progress");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]:not(.nav-cta)'));
+  var sections = navLinks.map(function (link) { return document.querySelector(link.getAttribute("href")); });
+  var ticking = false;
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progress) progress.style.setProperty("--p", p.toFixed(4));
+
+    var current = -1;
+    var marker = window.innerHeight * 0.35;
+    sections.forEach(function (section, i) {
+      if (section && section.getBoundingClientRect().top <= marker) current = i;
+    });
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+      var contact = document.getElementById("contact");
+      if (contact && contact.getBoundingClientRect().top < window.innerHeight) current = -1;
+    }
+    navLinks.forEach(function (link, i) {
+      link.classList.toggle("is-current", i === current);
+      if (i === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- scroll reveals ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("is-visible"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
           observer.unobserve(entry.target);
         }
-      }
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-  );
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function (el) { observer.observe(el); });
+    /* fallback for very fast scrolling (anchor jumps): reveal anything at or above the viewport */
+    var revealCheck = function () {
+      reveals.forEach(function (el) {
+        if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+          el.classList.add("is-visible");
+        }
+      });
+    };
+    window.addEventListener("scroll", function () { window.requestAnimationFrame(revealCheck); }, { passive: true });
+    /* safety: anything already in view but missed becomes visible */
+    window.setTimeout(function () {
+      reveals.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-visible");
+      });
+    }, 1500);
+  }
 
-  for (const node of revealNodes) {
-    const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
-      node.classList.add("is-visible");
+  /* ---------- clear glass coffee pot: load + section transitions ---------- */
+  var loader = document.getElementById("brew-loader");
+  var brewLabel = document.getElementById("brew-label");
+  var replayBtn = document.getElementById("replay-brew");
+  var loaderTimers = [];
+  function clearLoaderTimers() { loaderTimers.forEach(function (t) { window.clearTimeout(t); }); loaderTimers = []; }
+
+  function restartFill() {
+    if (!loader) return;
+    var fill = loader.querySelector(".pot-fill");
+    if (!fill) return;
+    fill.style.animation = "none";
+    void fill.getBoundingClientRect();
+    fill.style.animation = "";
+  }
+
+  function labelDots(text) {
+    if (!brewLabel) return;
+    brewLabel.innerHTML = "";
+    brewLabel.appendChild(document.createTextNode(text));
+    var dots = document.createElement("span");
+    dots.className = "brew-dots";
+    for (var i = 0; i < 3; i++) { var d = document.createElement("span"); d.textContent = "."; dots.appendChild(d); }
+    brewLabel.appendChild(dots);
+  }
+
+  function playBrew(duration, mini, done) {
+    if (!loader || reduceQuery.matches) { if (done) done(); return; }
+    clearLoaderTimers();
+    loader.classList.remove("is-done");
+    loader.classList.toggle("is-mini", !!mini);
+    labelDots(mini ? "Pouring the next cup" : "Brewing your cup");
+    restartFill();
+    loaderTimers.push(window.setTimeout(function () {
+      if (done) done();
+      loader.classList.add("is-done");
+    }, duration));
+  }
+
+  if (loader) {
+    if (reduceQuery.matches) {
+      loader.classList.add("is-done");
     } else {
-      revealObserver.observe(node);
+      document.documentElement.classList.add("is-brewing");
+      // ~1.5s fill, brief hold, then fade away (about 2.2s total)
+      loaderTimers.push(window.setTimeout(function () {
+        loader.classList.add("is-done");
+        document.documentElement.classList.remove("is-brewing");
+      }, 1750));
+      // safety: never leave the overlay up
+      loaderTimers.push(window.setTimeout(function () { loader.classList.add("is-done"); }, 4000));
     }
   }
-} else {
-  revealAllImmediately();
-}
 
-/* ==========================================================================
-   Prismatic Light Pointer Shift (fine pointer only, 24-40px travel, smooth)
-   ========================================================================== */
-
-const heroSection = document.getElementById("hero");
-const prismLayer = document.getElementById("hero-prism-layer");
-const finePointerQuery =
-  typeof window.matchMedia === "function"
-    ? window.matchMedia("(pointer: fine)")
-    : { matches: false };
-
-const MAX_PRISM_TRAVEL = 32; // CSS pixels (within 24-40px specification)
-let prismTargetX = 0;
-let prismTargetY = 0;
-let prismCurrentX = 0;
-let prismCurrentY = 0;
-let prismRaf = 0;
-
-function resetPrismaticLight() {
-  prismTargetX = 0;
-  prismTargetY = 0;
-  prismCurrentX = 0;
-  prismCurrentY = 0;
-  if (prismRaf) {
-    window.cancelAnimationFrame(prismRaf);
-    prismRaf = 0;
-  }
-  if (prismLayer) {
-    prismLayer.style.setProperty("--prism-x", "0px");
-    prismLayer.style.setProperty("--prism-y", "0px");
-  }
-}
-
-function tickPrismaticLight() {
-  if (reduceEffects || !prismLayer) {
-    prismRaf = 0;
-    return;
-  }
-  prismCurrentX += (prismTargetX - prismCurrentX) * 0.1;
-  prismCurrentY += (prismTargetY - prismCurrentY) * 0.1;
-
-  prismLayer.style.setProperty("--prism-x", `${prismCurrentX.toFixed(2)}px`);
-  prismLayer.style.setProperty("--prism-y", `${prismCurrentY.toFixed(2)}px`);
-
-  if (
-    Math.abs(prismTargetX - prismCurrentX) > 0.12 ||
-    Math.abs(prismTargetY - prismCurrentY) > 0.12
-  ) {
-    prismRaf = window.requestAnimationFrame(tickPrismaticLight);
-  } else {
-    prismRaf = 0;
-  }
-}
-
-if (heroSection && prismLayer) {
-  heroSection.addEventListener("pointermove", (event) => {
-    if (reduceEffects || event.pointerType !== "mouse" || !finePointerQuery.matches) return;
-    const rect = heroSection.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = (event.clientX - rect.left) / rect.width - 0.5;
-    const ny = (event.clientY - rect.top) / rect.height - 0.5;
-    prismTargetX = Math.max(-1, Math.min(1, nx * 2)) * MAX_PRISM_TRAVEL;
-    prismTargetY = Math.max(-1, Math.min(1, ny * 2)) * (MAX_PRISM_TRAVEL * 0.75);
-    if (!prismRaf) {
-      prismRaf = window.requestAnimationFrame(tickPrismaticLight);
-    }
-  });
-
-  heroSection.addEventListener("pointerleave", () => {
-    if (reduceEffects) return;
-    prismTargetX = 0;
-    prismTargetY = 0;
-    if (!prismRaf) {
-      prismRaf = window.requestAnimationFrame(tickPrismaticLight);
-    }
-  });
-}
-
-/* ==========================================================================
-   Sculpture Rotation Controls + Dynamic 3D Scene Initialization
-   ========================================================================== */
-
-const sculptureStage = document.getElementById("sculpture-stage");
-const sculptureCanvas = document.getElementById("sculpture-canvas");
-const rotateLeftBtn = document.getElementById("rotate-left");
-const rotateRightBtn = document.getElementById("rotate-right");
-const resetViewBtn = document.getElementById("reset-view");
-
-const STEP_RADIANS = Math.PI / 6; // 30 degrees per button press
-
-if (rotateLeftBtn) {
-  rotateLeftBtn.addEventListener("click", () => {
-    sceneController?.rotateBy(-STEP_RADIANS);
-  });
-}
-
-if (rotateRightBtn) {
-  rotateRightBtn.addEventListener("click", () => {
-    sceneController?.rotateBy(STEP_RADIANS);
-  });
-}
-
-if (resetViewBtn) {
-  resetViewBtn.addEventListener("click", () => {
-    sceneController?.resetView();
-  });
-}
-
-let sceneLoadStarted = false;
-
-async function initSculptureScene() {
-  if (sceneLoadStarted || !sculptureStage || !sculptureCanvas) return;
-  sceneLoadStarted = true;
-
-  try {
-    const mod = await import("./scene.js");
-    if (typeof mod.mountGlassSculpture !== "function") {
-      throw new Error("Scene module missing mountGlassSculpture export");
-    }
-    sceneController = mod.mountGlassSculpture({
-      stage: sculptureStage,
-      canvas: sculptureCanvas,
-      reducedMotion: reduceEffects,
+  if (replayBtn) {
+    replayBtn.addEventListener("click", function () {
+      if (reduceQuery.matches) { showToast("Brew replay is off while reduced motion is on"); return; }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      playBrew(1750, false);
     });
-  } catch {
-    // Graceful fallback: keep ./assets/glass-fallback.svg visible and site usable.
-    sculptureStage.classList.remove("is-3d-ready");
   }
-}
 
-function scheduleSculptureLoad() {
-  if (!heroSection || !sculptureStage) return;
-
-  const startWhenNearViewport = () => {
-    if ("IntersectionObserver" in window) {
-      const heroObserver = new IntersectionObserver(
-        (entries, observer) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              observer.disconnect();
-              initSculptureScene();
-              break;
-            }
-          }
-        },
-        { rootMargin: "200px 0px" }
-      );
-      heroObserver.observe(heroSection);
-    } else {
-      initSculptureScene();
-    }
-  };
-
-  // Defer until after first content paint so text, nav, and SVG fallback appear first.
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(startWhenNearViewport);
+  /* nav links: brisk mini-fill, then glide to the section */
+  var transitionLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"], .hero-actions a[href^="#"], .brand[href^="#"], .footer-top[href^="#"]'));
+  transitionLinks.forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (reduceQuery.matches || !loader || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      var hash = link.getAttribute("href");
+      var target = hash === "#top" ? document.body : document.querySelector(hash);
+      if (!target) return;
+      event.preventDefault();
+      setNavOpen(false);
+      playBrew(640, true, function () {
+        if (hash === "#top") window.scrollTo({ top: 0, behavior: "smooth" });
+        else target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.history && window.history.replaceState) window.history.replaceState(null, "", hash);
+        var focusTarget = target;
+        if (focusTarget && focusTarget !== document.body) {
+          focusTarget.setAttribute("tabindex", "-1");
+          focusTarget.focus({ preventScroll: true });
+        }
+      });
+    });
   });
-}
-
-syncReduceEffectsUI();
-scheduleSculptureLoad();
+})();

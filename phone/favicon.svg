@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Anderson Talent Advisory">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#272A32"/>
+      <stop offset="55%" stop-color="#14171F"/>
+      <stop offset="100%" stop-color="#0B0D12"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D7A8"/>
+      <stop offset="50%" stop-color="#D4A96A"/>
+      <stop offset="100%" stop-color="#A67C46"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.2"/>
+  <text x="32" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="20" letter-spacing="1.5" fill="url(#gold)">ATA</text>
+</svg>

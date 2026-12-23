@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="titanium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ezra Anderson | Anderson Talent Advisory | Smartphone OS</title>
+  <meta name="description" content="Ezra Anderson, Anderson Talent Advisory. Interactive flagship smartphone portfolio showcasing 11+ years of full-cycle recruiting and talent acquisition leadership." />
+  <meta name="author" content="Ezra Anderson" />
+  <meta name="theme-color" content="#0B0D12" />
+  <meta property="og:title" content="Ezra Anderson | Anderson Talent Advisory" />
+  <meta property="og:description" content="Talent Acquisition and Recruiting Leadership. Built around people. Explore every role, metric, and capability as a native app." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="studio-stage" id="studio-stage">
+    <!-- Subtle ambient studio glow (desktop only) -->
+    <div class="studio-glow studio-glow-a" aria-hidden="true"></div>
+    <div class="studio-glow studio-glow-b" aria-hidden="true"></div>
+
+    <!-- Desktop Companion Column (understated, keeps smartphone as the unmistakable hero) -->
+    <aside class="desktop-companion" aria-label="Portfolio overview and quick controls">
+      <div class="companion-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Anderson Talent Advisory</span>
+      </div>
+      <h1 class="companion-title">Ezra Anderson</h1>
+      <p class="companion-tagline">Talent Acquisition &amp; Recruiting Leadership. Built around people.</p>
+      <p class="companion-note">Every role, hiring engine metric, capability, and contact channel is built as a native app inside this interactive smartphone.</p>
+
+      <div class="companion-actions" role="group" aria-label="Quick launch actions">
+        <button class="companion-pill" type="button" id="desktop-replay-boot">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 1 1.7 4.4"/><path d="M3.5 14.5v-4h4"/></svg>
+          <span>Replay Boot</span>
+        </button>
+        <button class="companion-pill" type="button" data-launch-app="engine">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14.5h14"/><path d="M5.5 11.5v3"/><path d="M10 7.5v7"/><path d="M14.5 4.5v10"/></svg>
+          <span>Hiring Engine</span>
+        </button>
+        <button class="companion-pill" type="button" id="desktop-open-search">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Spotlight</span>
+        </button>
+        <a class="companion-pill companion-pill-link" href="../">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h9v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7z"/><path d="M13 8.5h1.5a2 2 0 0 1 0 4H13"/></svg>
+          <span>Coffee Shop Edition</span>
+        </a>
+      </div>
+
+      <dl class="companion-meta">
+        <div>
+          <dt>Location</dt>
+          <dd>Southern California &amp; Remote US</dd>
+        </div>
+        <div>
+          <dt>Shortcuts</dt>
+          <dd><kbd>Esc</kbd> Home &middot; <kbd>/</kbd> Search</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <!-- Flagship Brushed-Titanium Smartphone Chassis -->
+    <main class="phone-chassis" id="phone-chassis" aria-label="Ezra Anderson Smartphone OS">
+      <!-- Physical machined titanium buttons (desktop only) -->
+      <span class="hw-btn hw-action" aria-hidden="true"></span>
+      <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
+      <span class="hw-btn hw-vol-down" aria-hidden="true"></span>
+      <span class="hw-btn hw-power" aria-hidden="true"></span>
+
+      <div class="phone-bezel">
+        <div class="phone-screen" id="phone-screen">
+          <!-- Wallpaper Layers -->
+          <div class="os-wallpaper" aria-hidden="true">
+            <div class="wp-orb wp-orb-1"></div>
+            <div class="wp-orb wp-orb-2"></div>
+            <div class="wp-orb wp-orb-3"></div>
+            <div class="wp-grain"></div>
+          </div>
+
+          <!-- Top Status Bar + Interactive Dynamic Island -->
+          <header class="status-bar" aria-label="Phone status bar">
+            <time class="status-time" id="status-time" datetime="09:41">9:41</time>
+
+            <button
+              class="dynamic-island"
+              id="dynamic-island"
+              type="button"
+              aria-expanded="false"
+              aria-controls="island-card"
+              aria-label="Ezra Anderson status pill"
+            >
+              <span class="island-camera" aria-hidden="true"></span>
+              <span class="island-live-dot" aria-hidden="true"></span>
+              <span class="island-label" id="island-label">Open for 2027 Leadership</span>
+            </button>
+
+            <div class="status-icons" aria-hidden="true">
+              <svg class="st-ico" viewBox="0 0 18 12" width="16" height="11" fill="currentColor">
+                <rect x="1" y="8" width="2.6" height="4" rx="0.8"/>
+                <rect x="5.2" y="6" width="2.6" height="6" rx="0.8"/>
+                <rect x="9.4" y="3.5" width="2.6" height="8.5" rx="0.8"/>
+                <rect x="13.6" y="1" width="2.6" height="11" rx="0.8"/>
+              </svg>
+              <svg class="st-ico" viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M1.5 4.2a9.6 9.6 0 0 1 13 0"/>
+                <path d="M4.2 7a5.8 5.8 0 0 1 7.6 0"/>
+                <circle cx="8" cy="10.2" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="battery-icon">
+                <span class="battery-level"></span>
+              </span>
+            </div>
+          </header>
+
+          <!-- Dynamic Island Expanded Status Card -->
+          <div class="island-card" id="island-card" hidden role="region" aria-label="Availability status">
+            <div class="island-card-head">
+              <div class="island-avatar" aria-hidden="true">EA</div>
+              <div class="island-card-meta">
+                <strong>Ezra Anderson</strong>
+                <span>Southern California &middot; Remote US</span>
+              </div>
+              <span class="island-status-badge">Available 2027</span>
+            </div>
+            <p class="island-card-copy">Targeting Senior, Lead, and Staff Recruiter, Recruiting Manager, Director of Talent Acquisition, Campus Recruiting, and Entertainment or Tech Recruiting.</p>
+            <div class="island-card-actions">
+              <button class="island-btn island-btn-primary" type="button" data-launch-app="mail">Email Ezra</button>
+              <button class="island-btn" type="button" data-launch-app="phone">Call 385-910-6755</button>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               FIRST-BOOT NEW PHONE OPENING SEQUENCE
+               ============================================================ -->
+          <section class="boot-screen is-phase-1" id="boot-screen" aria-label="Welcome screen">
+            <button class="boot-skip" id="boot-skip" type="button">Skip</button>
+
+            <!-- Phase 1: Power-On Monogram -->
+            <div class="boot-phase-logo" aria-hidden="true">
+              <div class="boot-monogram">
+                <span class="boot-monogram-ring"></span>
+                <span class="boot-monogram-text">ATA</span>
+              </div>
+            </div>
+
+            <!-- Phase 2: Flagship New-Phone Welcome with Name + Tagline -->
+            <div class="boot-phase-welcome">
+              <p class="boot-hello">Hello</p>
+              <h2 class="boot-name">Ezra Anderson</h2>
+              <p class="boot-tagline">Talent Acquisition &amp; Recruiting Leadership. Built around people.</p>
+              <p class="boot-subline">Anderson Talent Advisory &middot; Interactive Portfolio OS</p>
+            </div>
+
+            <button class="boot-unlock-pill" id="boot-unlock" type="button">
+              <span class="boot-unlock-chevron" aria-hidden="true"></span>
+              <span>Swipe up or tap to unlock</span>
+            </button>
+          </section>
+
+          <!-- ============================================================
+               HOME SCREEN: WIDGET + 12 BESPOKE APPS + SPOTLIGHT + DOCK
+               ============================================================ -->
+          <section class="home-screen" id="home-screen" aria-label="Smartphone home screen" tabindex="-1">
+            <div class="home-scroll" id="home-scroll">
+              <!-- Top Interactive Glass KPI Widget -->
+              <button class="kpi-widget" type="button" data-launch-app="engine" aria-label="Anderson Talent Advisory verified metrics widget. Tap to open Hiring Engine.">
+                <div class="kpi-widget-head">
+                  <div>
+                    <span class="kpi-brand">Anderson Talent Advisory</span>
+                    <span class="kpi-sub">Ezra Anderson &middot; Verified Record</span>
+                  </div>
+                  <span class="kpi-pill">Engine &rarr;</span>
+                </div>
+                <div class="kpi-grid">
+                  <div class="kpi-cell"><strong>11+ yrs</strong><span>Recruiting</span></div>
+                  <div class="kpi-cell"><strong>3</strong><span>0-to-1 builds</span></div>
+                  <div class="kpi-cell"><strong>2 wks</strong><span>Avg fill</span></div>
+                  <div class="kpi-cell"><strong>20/mo</strong><span>Peak hires</span></div>
+                  <div class="kpi-cell"><strong>90%</strong><span>Accept rate</span></div>
+                  <div class="kpi-cell"><strong>7</strong><span>Direct reports</span></div>
+                </div>
+              </button>
+
+              <!-- Section 1: Experience Apps (6 verified job experiences) -->
+              <div class="app-section">
+                <div class="app-section-head">
+                  <h2>Experience</h2>
+                  <span>6 verified roles</span>
+                </div>
+                <div class="app-grid">
+                  <button class="app-icon-btn" type="button" data-launch-app="role-confidential">
+                    <span class="app-squircle sq-confidential" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <path d="M18 6.5l9.5 4v7.8c0 5.6-3.9 9.7-9.5 11.7-5.6-2-9.5-6.1-9.5-11.7v-7.8l9.5-4z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                        <path d="M14.2 18.2l2.6 2.6 5.2-5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Confidential Tech</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="role-accounting">
+                    <span class="app-squircle sq-accounting" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <path d="M7.5 14L18 8l10.5 6H7.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                        <path d="M11 14v11M18 14v11M25 14v11M7.5 27.5h21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Top 10 Firm</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="role-tesla">
+                    <span class="app-squircle sq-tesla" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <path d="M19.8 6.5L10.5 19.2h7.2l-1.5 10.3 9.3-12.7h-7.2l1.5-10.3z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Tesla</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="role-acima">
+                    <span class="app-squircle sq-acima" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <rect x="8" y="19" width="8" height="9" rx="2" stroke="currentColor" stroke-width="2.1"/>
+                        <rect x="20" y="13" width="8" height="15" rx="2" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M9 14l5-5 4 3 8-5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Acima &amp; ILT</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="role-pines">
+                    <span class="app-squircle sq-pines" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <path d="M18 7l7 9h-4l5 8H10l5-8h-4l7-9z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                        <path d="M18 24v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Thousand Pines</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="role-liberty">
+                    <span class="app-squircle sq-liberty" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <circle cx="18" cy="18" r="10.5" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M21.5 14.5l-2.2 5.7-5.8 2.3 2.3-5.8 5.7-2.2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Liberty Univ.</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Section 2: Recruiting OS Apps (6 portfolio apps) -->
+              <div class="app-section">
+                <div class="app-section-head">
+                  <h2>Recruiting OS</h2>
+                  <span>Practice &amp; Tools</span>
+                </div>
+                <div class="app-grid">
+                  <button class="app-icon-btn" type="button" data-launch-app="engine">
+                    <span class="app-squircle sq-engine" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <path d="M8.5 23.5a10 10 0 1 1 19 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M18 21l5.5-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="18" cy="21" r="2.2" fill="currentColor"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Hiring Engine</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="capabilities">
+                    <span class="app-squircle sq-capabilities" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <path d="M18 8.5l10 5.5-10 5.5-10-5.5 10-5.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                        <path d="M8 19.5l10 5.5 10-5.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 24.5l10 5.5 10-5.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Capabilities</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="playbook">
+                    <span class="app-squircle sq-playbook" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <rect x="8.5" y="9" width="19" height="19" rx="3.5" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M13 15h10M13 19.5h10M13 24h6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Role Playbook</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="media">
+                    <span class="app-squircle sq-media" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <circle cx="18" cy="18" r="10.5" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M15.5 13.5l8 4.5-8 4.5v-9z" fill="currentColor"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Media Studio</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="education">
+                    <span class="app-squircle sq-education" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <path d="M7.5 14.5L18 9.5l10.5 5-10.5 5-10.5-5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                        <path d="M11.5 17v6.2c0 1.8 2.9 3.3 6.5 3.3s6.5-1.5 6.5-3.3V17" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Education</span>
+                  </button>
+
+                  <button class="app-icon-btn" type="button" data-launch-app="settings">
+                    <span class="app-squircle sq-settings" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <circle cx="18" cy="18" r="4" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M18 8v3M18 25v3M8 18h3M25 18h3M11 11l2.2 2.2M22.8 22.8L25 25M25 11l-2.2 2.2M13.2 22.8L11 25" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="app-label">Settings</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spotlight Search Pill -->
+            <div class="spotlight-bar-wrap">
+              <button class="spotlight-pill" id="open-spotlight" type="button" aria-label="Open Spotlight search">
+                <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="8.8" cy="8.8" r="5.5"/>
+                  <path d="M13 13l4 4" stroke-linecap="round"/>
+                </svg>
+                <span>Search</span>
+              </button>
+            </div>
+
+            <!-- Frosted Glass Bottom Dock -->
+            <nav class="os-dock" aria-label="Pinned dock apps">
+              <button class="dock-btn" type="button" data-launch-app="phone" aria-label="Phone: 385-910-6755" title="Phone">
+                <span class="app-squircle sq-phone" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <path d="M12.3 10.2l3.1 3.7-1.7 2.1a11.8 11.8 0 0 0 6.3 6.3l2.1-1.7 3.7 3.1-1.6 2.7a2.6 2.6 0 0 1-2.8 1.2c-6.8-1.4-12.2-6.8-13.6-13.6a2.6 2.6 0 0 1 1.2-2.8l3.3-1z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button class="dock-btn" type="button" data-launch-app="mail" aria-label="Mail: ezrakeegananderson@gmail.com" title="Mail">
+                <span class="app-squircle sq-mail" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <rect x="7.5" y="10.5" width="21" height="15" rx="3" stroke="currentColor" stroke-width="2.1"/>
+                    <path d="M9 12.5l9 6.8 9-6.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button class="dock-btn" type="button" data-launch-app="linkedin" aria-label="LinkedIn profile" title="LinkedIn">
+                <span class="app-squircle sq-linkedin" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <rect x="9" y="15" width="3.6" height="11.5" rx="1" fill="currentColor"/>
+                    <circle cx="10.8" cy="11.2" r="2.1" fill="currentColor"/>
+                    <path d="M16.5 26.5V15h3.5v1.8c.9-1.3 2.3-2.1 4.2-2.1 3.1 0 4.8 2 4.8 5.4v6.4h-3.6v-5.7c0-1.7-.8-2.8-2.3-2.8-1.6 0-2.9 1.1-2.9 3v5.5h-3.7z" fill="currentColor"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button class="dock-btn" type="button" id="dock-home-btn" aria-label="All Apps / Home" title="Home">
+                <span class="app-squircle sq-home" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <rect x="9.5" y="9.5" width="6.5" height="6.5" rx="1.8" stroke="currentColor" stroke-width="2"/>
+                    <rect x="20" y="9.5" width="6.5" height="6.5" rx="1.8" stroke="currentColor" stroke-width="2"/>
+                    <rect x="9.5" y="20" width="6.5" height="6.5" rx="1.8" stroke="currentColor" stroke-width="2"/>
+                    <rect x="20" y="20" width="6.5" height="6.5" rx="1.8" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+            </nav>
+          </section>
+
+          <!-- ============================================================
+               NATIVE FULL-SCREEN APP VIEW
+               ============================================================ -->
+          <section class="app-sheet" id="app-sheet" hidden aria-label="Open application" aria-modal="true" role="dialog">
+            <header class="app-nav">
+              <button class="app-back-btn" id="app-back-btn" type="button">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+                <span>Home</span>
+              </button>
+              <h2 class="app-nav-title" id="app-nav-title" tabindex="-1">App</h2>
+              <span class="app-nav-badge" id="app-nav-badge"></span>
+            </header>
+
+            <div class="app-content" id="app-content"></div>
+
+            <div class="app-home-bar-zone">
+              <button class="home-indicator-btn" id="app-home-indicator" type="button" aria-label="Return to Home Screen">
+                <span class="home-indicator-bar" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SPOTLIGHT SEARCH OVERLAY
+               ============================================================ -->
+          <section class="spotlight-overlay" id="spotlight-overlay" hidden role="dialog" aria-modal="true" aria-label="Spotlight search">
+            <div class="spotlight-inner">
+              <div class="spotlight-input-row">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="8.8" cy="8.8" r="5.5"/>
+                  <path d="M13 13l4 4" stroke-linecap="round"/>
+                </svg>
+                <input
+                  type="search"
+                  id="spotlight-input"
+                  class="spotlight-input"
+                  placeholder="Search roles, AI, campus, 2 weeks, email..."
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button class="spotlight-cancel" id="spotlight-cancel" type="button">Cancel</button>
+              </div>
+
+              <div class="spotlight-chips" id="spotlight-chips" aria-label="Suggested searches">
+                <button class="sp-chip" type="button" data-sp-query="AI">AI/ML</button>
+                <button class="sp-chip" type="button" data-sp-query="campus">Campus</button>
+                <button class="sp-chip" type="button" data-sp-query="Acima">Acima</button>
+                <button class="sp-chip" type="button" data-sp-query="2 weeks">2 weeks</button>
+                <button class="sp-chip" type="button" data-sp-query="email">Email</button>
+              </div>
+
+              <ul class="spotlight-results" id="spotlight-results" role="listbox" aria-label="Matching apps"></ul>
+            </div>
+
+            <div class="app-home-bar-zone">
+              <button class="home-indicator-btn" id="spotlight-home-indicator" type="button" aria-label="Close Spotlight">
+                <span class="home-indicator-bar" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Static Bottom Home Indicator on Home Screen -->
+          <div class="home-static-bar" aria-hidden="true">
+            <span class="home-indicator-bar"></span>
+          </div>
+
+          <!-- Native OS Floating Toast -->
+          <div class="os-toast" id="os-toast" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>

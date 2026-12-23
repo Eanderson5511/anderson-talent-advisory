@@ -584,7 +584,7 @@
                   <button class="index-row" type="button" data-jump-page="1"><strong>02 The Roast Log</strong><span>6 verified roles &amp; tasting notes &rarr;</span></button>
                   <button class="index-row" type="button" data-jump-page="2"><strong>03 House Menu</strong><span>5 capabilities &amp; Cold Start vs. Dialed In &rarr;</span></button>
                   <button class="index-row" type="button" data-jump-page="3"><strong>04 On the Board</strong><span>4 approved role families &rarr;</span></button>
-                  <button class="index-row" type="button" data-jump-page="4"><strong>05 Listening Bar</strong><span>Video Version &amp; Career Journey Podcast &rarr;</span></button>
+                  <button class="index-row" type="button" data-jump-page="4"><strong>05 Listening Bar</strong><span>Video Version of Resume &amp; Career Journey Podcast &rarr;</span></button>
                   <button class="index-row" type="button" data-jump-page="5"><strong>06 Grab a Coffee</strong><span>Direct email, phone &amp; LinkedIn &rarr;</span></button>
                 </div>
               </div>
@@ -878,9 +878,12 @@
             <article class="binder-page" id="bpage-4" role="tabpanel" aria-labelledby="btab-4" data-page-index="4" hidden>
               <header class="page-head">
                 <span class="page-kicker">Page 05 &middot; The Listening Bar &amp; Screening Room</span>
-                <h3>Two previews, coming soon</h3>
-                <p class="page-lead">New ways to review the work: a video walkthrough of recruiting skills, and a podcast on the career journey behind the record.</p>
+                <h3 id="listening-bar-title">Two previews, coming soon</h3>
+                <p class="page-lead" id="listening-bar-lead">New ways to review the work: a video version of my resume, and a podcast on the career journey behind the record.</p>
               </header>
+
+              <!-- Published videos load here from ./videos.json (hidden while the list is empty) -->
+              <div class="vs-published" id="published-videos" data-video-src="./videos.json" hidden></div>
 
               <div class="preview-cards">
                 <section class="preview-card">
@@ -896,9 +899,9 @@
                   </div>
                   <div class="preview-copy">
                     <span class="coming-stamp">Coming Soon</span>
-                    <h4>Video Version (Coming Soon)</h4>
+                    <h4>Video Version of Resume - Coming Soon</h4>
                     <p class="preview-sub">A walkthrough of the recruiting work</p>
-                    <p>An upcoming video version of this practice will walk through my recruiting skills and body of work: program builds, technical and campus search, high-volume screening, and the reporting rhythm hiring leaders use. The film is in production. This page remains the complete written record in the meantime.</p>
+                    <p>An upcoming video version of my resume will walk through my recruiting skills and body of work: program builds, technical and campus search, high-volume screening, and the reporting rhythm hiring leaders use. The film is in production. This page remains the complete written record in the meantime.</p>
                   </div>
                 </section>
 
@@ -920,7 +923,7 @@
                   </div>
                   <div class="preview-copy">
                     <span class="coming-stamp">Coming Soon</span>
-                    <h4>Career Journey Podcast (Coming Soon)</h4>
+                    <h4>Career Journey Podcast - Coming Soon</h4>
                     <p class="preview-sub">Conversations on the path behind the work</p>
                     <p>An upcoming podcast will follow my career journey, from campus recruiting and early-career pipelines to building hiring engines from scratch. Episodes will cover the searches, the team leadership, and the decisions behind 11+ years of talent acquisition work.</p>
                   </div>
@@ -1000,5 +1003,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="./main.js" defer></script>
+<script src="./videos.js" defer></script>
 </body>
 </html>

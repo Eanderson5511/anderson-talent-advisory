@@ -1238,3 +1238,43 @@ a { color: inherit; }
   .intro-overlay { display: none !important; }
   .mug-steam-group .steam-wisp { opacity: 0.55; }
 }
+
+/* ==========================================================================
+   Published Video & Podcast cards (Listening Bar). Shown only when
+   videos.json contains published videos.
+   ========================================================================== */
+.vs-published { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; min-width: 0; }
+.vs-published[hidden] { display: none; }
+.vs-published-kicker, .vs-more-kicker {
+  margin: 0; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald);
+}
+.vs-more-kicker { margin-top: 4px; color: var(--terracotta); }
+.vs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.vs-card {
+  min-width: 0; overflow: hidden; background: #fffaf0;
+  border: 2px solid var(--emerald); border-radius: var(--radius-md);
+  box-shadow: 0 10px 26px rgba(18, 54, 43, 0.16), inset 0 0 0 3px rgba(221, 161, 72, 0.3);
+}
+.vs-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0e0a08; border-bottom: 1px solid rgba(221, 161, 72, 0.45); }
+.vs-frame iframe, .vs-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.vs-frame video { object-fit: contain; }
+.vs-body { padding: 16px 18px 18px; }
+.vs-badge {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+  background: var(--emerald); color: var(--brass-bright);
+}
+.vs-title { margin: 0 0 6px; font-family: var(--font-serif); font-size: 1.4rem; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; }
+.vs-note { margin: 0; font-size: 0.9rem; color: var(--ink-muted); overflow-wrap: anywhere; }
+.vs-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.vs-watch {
+  display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px;
+  background: var(--emerald); color: var(--parchment); font-weight: 700; font-size: 0.86rem; text-decoration: none;
+  border: 1px solid var(--emerald-deep); transition: background 0.2s, transform 0.16s;
+}
+.vs-watch:hover { background: var(--emerald-soft); transform: translateY(-1px); }
+@media (max-width: 720px) {
+  .vs-title { font-size: 1.18rem; }
+  .vs-body { padding: 14px; }
+}

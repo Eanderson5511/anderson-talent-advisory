@@ -437,7 +437,7 @@
     { app: "engine", title: "Hiring Engine", sub: "Verified metrics & Baseline vs. With Ezra's Program", sq: "sq-engine", code: "HE", keys: "hiring engine 11 years 2 weeks 2 wks 20 hires month 90 acceptance 7 direct reports 24 evergreen 20 dashboards baseline before after metrics" },
     { app: "capabilities", title: "Capabilities", sub: "5 core recruiting capabilities & deliverables", sq: "sq-capabilities", code: "CP", keys: "capabilities 0-to-1 ai ml llm director of it campus screening operations global distributed philippines ats rubrics" },
     { app: "playbook", title: "Role Playbook", sub: "4 approved generic role families", sq: "sq-playbook", code: "RP", keys: "role playbook ai ml engineering process photolithography deposition technicians qc inspectors program managers account development corporate recruiters philippines" },
-    { app: "media", title: "Media Studio", sub: "Video Version & Career Journey Podcast (Coming Soon)", sq: "sq-media", code: "MS", keys: "media studio video version career journey podcast coming soon preview" },
+    { app: "media", title: "Media Studio", sub: "Video Version of Resume & Career Journey Podcast (Coming Soon)", sq: "sq-media", code: "MS", keys: "media studio video version career journey podcast coming soon preview" },
     { app: "education", title: "Education", sub: "B.A. in Psychology, University of the Cumberlands", sq: "sq-education", code: "ED", keys: "education ba psychology university of the cumberlands degree southern california santa barbara los angeles remote" },
     { app: "settings", title: "Settings", sub: "Themes, Reduce Motion, Replay Boot, Coffee Shop link", sq: "sq-settings", code: "ST", keys: "settings theme wallpaper midnight titanium warm espresso daylight ceramic reduce motion replay boot coffee shop" },
     { app: "phone", title: "Phone", sub: "Call or copy 385-910-6755", sq: "sq-phone", code: "PH", keys: "phone call dialer 385-910-6755 contact number" },
@@ -731,20 +731,21 @@
   function renderMediaApp() {
     return (
       '<div class="native-card">' +
-        '<p class="native-kicker">Two Previews</p>' +
+        '<p class="native-kicker" id="media-kicker">Two Previews</p>' +
         '<h3 class="native-title">Media Studio</h3>' +
-        '<p>New ways to review the work: a video walkthrough of recruiting skills, and a podcast on the career journey behind the record.</p>' +
+        '<p>New ways to review the work: a video version of my resume, and a podcast on the career journey behind the record.</p>' +
       '</div>' +
+      '<div class="vs-published" id="published-videos" data-video-src="../videos.json" hidden></div>' +
       '<article class="media-card">' +
         '<div class="media-art media-art-video">' +
           '<div>' +
             '<span class="media-badge">Coming Soon</span>' +
-            '<h3 class="media-art-title">Video Version (Coming Soon)</h3>' +
+            '<h3 class="media-art-title">Video Version of Resume - Coming Soon</h3>' +
           '</div>' +
           '<svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.4)" stroke-width="1.8"/><path d="M15 12.5l9 5.5-9 5.5v-11z" fill="#e0b97b"/></svg>' +
         '</div>' +
         '<div class="media-body">' +
-          '<p><strong>A walkthrough of the recruiting work.</strong> An upcoming video version of this practice will walk through my recruiting skills and body of work: program builds, technical and campus search, high-volume screening, and the reporting rhythm hiring leaders use.</p>' +
+          '<p><strong>A walkthrough of the recruiting work.</strong> An upcoming video version of my resume will walk through my recruiting skills and body of work: program builds, technical and campus search, high-volume screening, and the reporting rhythm hiring leaders use.</p>' +
           '<p>The film is in production. This portfolio remains the complete written record in the meantime.</p>' +
         '</div>' +
       '</article>' +
@@ -752,7 +753,7 @@
         '<div class="media-art media-art-podcast">' +
           '<div>' +
             '<span class="media-badge">Coming Soon</span>' +
-            '<h3 class="media-art-title">Career Journey Podcast (Coming Soon)</h3>' +
+            '<h3 class="media-art-title">Career Journey Podcast - Coming Soon</h3>' +
           '</div>' +
           '<svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true"><rect x="14" y="8" width="8" height="13" rx="4" stroke="#e0b97b" stroke-width="2"/><path d="M10.5 18a7.5 7.5 0 0 0 15 0M18 25.5V29M14.5 29h7" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/></svg>' +
         '</div>' +

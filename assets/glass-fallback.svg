@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-labelledby="glass-art-title glass-art-desc">
+  <title id="glass-art-title">Interlocking Liquid Glass Ribbon Sculpture</title>
+  <desc id="glass-art-desc">A translucent glass sculpture composed of two smooth interlocking arches with subtle cyan, lavender, rose, and warm gold edge refractions resting over a pale luminous surface.</desc>
+  <defs>
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d7e7ff" stop-opacity="0.72" />
+      <stop offset="38%" stop-color="#e8d8ff" stop-opacity="0.46" />
+      <stop offset="68%" stop-color="#ffe0ea" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#f7f9fe" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="causticWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff0c8" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#cfeaff" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#f7f9fe" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="prismEdgeA" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8cd8ff" stop-opacity="0.92" />
+      <stop offset="28%" stop-color="#bfa8ff" stop-opacity="0.88" />
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.98" />
+      <stop offset="78%" stop-color="#ffb8d9" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#ffe6a3" stop-opacity="0.88" />
+    </linearGradient>
+    <linearGradient id="prismEdgeB" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#90e2ff" stop-opacity="0.9" />
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.96" />
+      <stop offset="68%" stop-color="#d0b6ff" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#ffbed8" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="glassFillA" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+      <stop offset="32%" stop-color="#dcecff" stop-opacity="0.34" />
+      <stop offset="64%" stop-color="#efe3ff" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62" />
+    </linearGradient>
+    <linearGradient id="glassFillB" x1="0%" y1="20%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+      <stop offset="40%" stop-color="#e3f3ff" stop-opacity="0.38" />
+      <stop offset="75%" stop-color="#ffe8f2" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.66" />
+    </linearGradient>
+    <linearGradient id="specular" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+    <filter id="subtleShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#7c8db5" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <!-- Soft artistic floor glow -->
+  <ellipse cx="322" cy="392" rx="236" ry="52" fill="url(#floorGlow)" filter="url(#softBlur)" />
+  <ellipse cx="290" cy="388" rx="145" ry="26" fill="url(#causticWarm)" filter="url(#softBlur)" />
+  <ellipse cx="366" cy="396" rx="128" ry="20" fill="#d9e8ff" fill-opacity="0.45" filter="url(#softBlur)" />
+
+  <!-- Tall rear glass arch ribbon -->
+  <g filter="url(#subtleShadow)">
+    <path
+      d="M 102 364 C 98 182, 206 62, 316 74 C 414 84, 466 206, 488 358 L 430 366 C 412 238, 368 142, 304 136 C 228 128, 158 220, 162 358 Z"
+      fill="url(#glassFillA)"
+      stroke="url(#prismEdgeA)"
+      stroke-width="4"
+      stroke-linejoin="round"
+    />
+    <!-- Inner thickness wall of rear arch -->
+    <path
+      d="M 162 358 C 158 220, 228 128, 304 136 C 368 142, 412 238, 430 366 L 408 364 C 392 248, 352 162, 298 156 C 234 150, 178 232, 182 354 Z"
+      fill="#ffffff"
+      fill-opacity="0.34"
+      stroke="#b7c8ee"
+      stroke-opacity="0.52"
+      stroke-width="1.5"
+    />
+    <!-- Specular ridge on rear arch -->
+    <path
+      d="M 122 332 C 122 184, 214 88, 310 96 C 388 102, 438 198, 460 336"
+      fill="none"
+      stroke="url(#specular)"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Interlocking foreground glass arch ribbon -->
+  <g filter="url(#subtleShadow)">
+    <path
+      d="M 136 376 C 216 244, 300 162, 396 172 C 482 182, 536 260, 548 370 L 484 378 C 474 288, 436 232, 382 226 C 314 218, 250 286, 198 378 Z"
+      fill="url(#glassFillB)"
+      stroke="url(#prismEdgeB)"
+      stroke-width="4.2"
+      stroke-linejoin="round"
+    />
+    <!-- Inner beveled rim of foreground arch -->
+    <path
+      d="M 198 378 C 250 286, 314 218, 382 226 C 436 232, 474 288, 484 378 L 462 376 C 454 300, 422 250, 376 245 C 320 238, 266 296, 222 376 Z"
+      fill="#ffffff"
+      fill-opacity="0.38"
+      stroke="#c7b8f5"
+      stroke-opacity="0.56"
+      stroke-width="1.6"
+    />
+    <!-- Specular highlight on foreground arch -->
+    <path
+      d="M 164 360 C 234 252, 308 186, 392 194 C 460 202, 506 266, 518 358"
+      fill="none"
+      stroke="url(#specular)"
+      stroke-width="5.5"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Subtle contact reflections -->
+  <ellipse cx="134" cy="374" rx="46" ry="7" fill="#98b4e6" fill-opacity="0.22" />
+  <ellipse cx="514" cy="378" rx="48" ry="7" fill="#b49be8" fill-opacity="0.2" />
+</svg>

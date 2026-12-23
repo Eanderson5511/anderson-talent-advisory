@@ -6,9 +6,9 @@
 <title>Ezra Anderson | Anderson Talent Advisory | Talent Acquisition &amp; Recruiting Leadership</title>
 <meta name="description" content="Ezra Anderson, Anderson Talent Advisory. 11+ years of full-cycle recruiting and talent acquisition leadership. Built for hiring managers, Heads of Talent, founders, and executives." />
 <meta name="author" content="Ezra Anderson" />
-<meta name="theme-color" content="#241813" />
-<meta property="og:title" content="Ezra Anderson | Talent Acquisition &amp; Recruiting Leadership" />
-<meta property="og:description" content="Recruiting leadership, program builds, and a metrics-backed track record for hiring managers and executives." />
+<meta name="theme-color" content="#1A120E" />
+<meta property="og:title" content="Ezra Anderson | Anderson Talent Advisory" />
+<meta property="og:description" content="POV Jazz Coffee Shop Workspace and Interactive Resume Binder for Ezra Anderson, Talent Acquisition and Recruiting Leadership." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,106 +18,189 @@
 <script>document.documentElement.classList.replace("no-js","js");</script>
 </head>
 <body id="top">
-<div class="brew-loader" id="brew-loader" aria-hidden="true">
-  <div class="brew-stage">
-    <svg class="brew-pot" viewBox="0 0 260 330" width="260" height="330" focusable="false">
+
+<!-- ================= 3-ACT CINEMATIC INTRO OVERLAY ================= -->
+<div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Opening coffee pour animation" aria-hidden="true">
+  <div class="intro-vignette" aria-hidden="true"></div>
+  <div class="intro-topbar">
+    <span class="intro-brand-tag">Anderson Talent Advisory</span>
+    <div class="intro-topbar-actions">
+      <button class="intro-btn intro-btn-jazz" id="intro-enter-jazz" type="button">Enter with Cafe Jazz</button>
+      <button class="intro-btn" id="intro-skip" type="button">Skip Intro</button>
+    </div>
+  </div>
+
+  <div class="intro-stage-wrap">
+    <svg class="intro-svg" id="intro-svg" viewBox="0 0 640 360" width="640" height="360" focusable="false" aria-hidden="true">
       <defs>
-        <clipPath id="potClip">
-          <path d="M78 128c-4 22-26 40-30 78-4 36 8 74 34 86 14 6 62 6 76 0 26-12 38-50 34-86-4-38-26-56-30-78z"/>
+        <radialGradient id="introLampGlow" cx="50%" cy="22%" r="60%">
+          <stop offset="0%" stop-color="#F2B866" stop-opacity="0.28"/>
+          <stop offset="55%" stop-color="#C84B31" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#140D0A" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="introWood" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#3A251B"/>
+          <stop offset="100%" stop-color="#1D120D"/>
+        </linearGradient>
+        <linearGradient id="introCoffeeGrad" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#6F381B"/>
+          <stop offset="35%" stop-color="#3E1E10"/>
+          <stop offset="100%" stop-color="#1F0E08"/>
+        </linearGradient>
+        <linearGradient id="introGlassSheen" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+          <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+          <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+          <stop offset="100%" stop-color="#DDA148" stop-opacity="0.22"/>
+        </linearGradient>
+        <linearGradient id="laptopScreenGlow" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#1B4D3E"/>
+          <stop offset="100%" stop-color="#141A18"/>
+        </linearGradient>
+        <clipPath id="carafeInterior">
+          <path d="M188 124c-4 18-24 34-28 66-4 32 8 64 32 74 14 6 58 6 72 0 24-10 36-42 32-74-4-32-24-48-28-66z"/>
         </clipPath>
-        <linearGradient id="glassBody" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
-          <stop offset="0.18" stop-color="#ffffff" stop-opacity="0.35"/>
-          <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.12"/>
-          <stop offset="1" stop-color="#d8c7b4" stop-opacity="0.55"/>
-        </linearGradient>
-        <linearGradient id="coffeeFill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stop-color="#5a3019"/>
-          <stop offset="0.25" stop-color="#3a1f12"/>
-          <stop offset="1" stop-color="#22110a"/>
-        </linearGradient>
-        <linearGradient id="coneTop" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="#4a342a"/>
-          <stop offset="0.5" stop-color="#2a1c16"/>
-          <stop offset="1" stop-color="#150d0a"/>
-        </linearGradient>
+        <clipPath id="mugInterior">
+          <path d="M366 206h74v48c0 16-12 26-26 26h-22c-14 0-26-10-26-26z"/>
+        </clipPath>
       </defs>
 
-      <!-- soft steam above the cone -->
-      <g class="pot-steam" fill="none" stroke="#9a7a62" stroke-width="2.4" stroke-linecap="round">
-        <path class="pw p1" d="M112 52c-8-10 8-16 0-28s8-14 0-22"/>
-        <path class="pw p2" d="M130 48c-8-10 8-16 0-28s8-14 0-22"/>
-        <path class="pw p3" d="M148 52c-8-10 8-16 0-28s8-14 0-22"/>
+      <!-- ambient lamp glow -->
+      <rect width="640" height="360" fill="url(#introLampGlow)"/>
+
+      <!-- warm cafe counter / desk surface -->
+      <rect class="intro-table" x="0" y="274" width="640" height="86" fill="url(#introWood)"/>
+      <line x1="0" y1="274" x2="640" y2="274" stroke="#DDA148" stroke-opacity="0.32" stroke-width="1.5"/>
+
+      <!-- Act 3: Recruiting Desk Laptop Silhouette (fades in smoothly during Act 3) -->
+      <g class="intro-desk-laptop">
+        <rect x="92" y="138" width="218" height="132" rx="9" fill="#1C201E" stroke="#DDA148" stroke-opacity="0.45" stroke-width="1.8"/>
+        <rect x="102" y="148" width="198" height="112" rx="4" fill="url(#laptopScreenGlow)"/>
+        <!-- subtle laptop screen lines -->
+        <rect x="116" y="164" width="76" height="8" rx="3" fill="#DDA148" fill-opacity="0.85"/>
+        <rect x="116" y="180" width="136" height="5" rx="2.5" fill="#F7EEDB" fill-opacity="0.65"/>
+        <rect x="116" y="191" width="112" height="5" rx="2.5" fill="#F7EEDB" fill-opacity="0.38"/>
+        <rect x="116" y="210" width="52" height="32" rx="4" fill="#0F1815" stroke="#DDA148" stroke-opacity="0.35"/>
+        <rect x="176" y="210" width="52" height="32" rx="4" fill="#0F1815" stroke="#DDA148" stroke-opacity="0.35"/>
+        <rect x="236" y="210" width="52" height="32" rx="4" fill="#0F1815" stroke="#DDA148" stroke-opacity="0.35"/>
+        <!-- laptop base -->
+        <path d="M74 270h254l12 8H62z" fill="#2A2E2C" stroke="#DDA148" stroke-opacity="0.28"/>
+        <!-- desk coaster waiting for mug -->
+        <ellipse cx="416" cy="284" rx="46" ry="9" fill="#8C5932" stroke="#DDA148" stroke-opacity="0.55" stroke-width="1.4"/>
       </g>
 
-      <!-- drip cone -->
-      <g class="pot-cone">
-        <path d="M70 62h120l-14 10-34 52h-24L84 72z" fill="url(#coneTop)" stroke="#0f0907" stroke-width="1.5" stroke-linejoin="round"/>
-        <ellipse cx="130" cy="62" rx="62" ry="9" fill="#3a2820" stroke="#0f0907" stroke-width="1.5"/>
-        <ellipse cx="130" cy="62" rx="50" ry="6" fill="#1d120d"/>
-        <path d="M84 72l34 50M100 72l22 50M160 72l-22 50M176 72l-34 50" stroke="#6b5142" stroke-opacity="0.5" stroke-width="1.2"/>
-        <path d="M190 66h18v9h-24" fill="#2a1c16" stroke="#0f0907" stroke-width="1.2"/>
+      <!-- Act 1: Drip Cone (visible in Act 1, fades as carafe lifts in Act 2) -->
+      <g class="intro-drip-cone">
+        <path d="M174 68h108l-14 10-30 46h-20l-30-46z" fill="#2B1C16" stroke="#DDA148" stroke-opacity="0.4" stroke-width="1.4" stroke-linejoin="round"/>
+        <ellipse cx="228" cy="68" rx="56" ry="8" fill="#3B271F" stroke="#DDA148" stroke-opacity="0.4" stroke-width="1.2"/>
+        <ellipse cx="228" cy="68" rx="44" ry="5" fill="#170E0A"/>
+        <!-- drip stream into pot -->
+        <line class="intro-drip-stream" x1="228" y1="124" x2="228" y2="262" stroke="#8C4A26" stroke-width="3.2" stroke-linecap="round"/>
       </g>
 
-      <!-- drip stream -->
-      <rect class="pot-stream" x="128.4" y="124" width="3.2" height="60" rx="1.6" fill="#3a1f12"/>
-      <circle class="pot-drop" cx="130" cy="150" r="3" fill="#3a1f12"/>
+      <!-- Act 1 & 2: Clear Old-School Glass Coffee Carafe -->
+      <g class="intro-carafe-group">
+        <!-- steam from pot -->
+        <g class="intro-pot-steam" fill="none" stroke="#F7EEDB" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round">
+          <path class="s-wisp sw1" d="M210 56c-8-10 8-16 0-28"/>
+          <path class="s-wisp sw2" d="M228 50c-8-10 8-16 0-28"/>
+          <path class="s-wisp sw3" d="M246 56c-8-10 8-16 0-28"/>
+        </g>
 
-      <!-- glass pot body -->
-      <path class="pot-glass" d="M78 128c-4 22-26 40-30 78-4 36 8 74 34 86 14 6 62 6 76 0 26-12 38-50 34-86-4-38-26-56-30-78z" fill="url(#glassBody)" stroke="#5b4336" stroke-width="2.4" stroke-linejoin="round"/>
-      <!-- brew spout -->
-      <path d="M78 128c-10-2-20-8-24-18 12 2 22 6 30 12" fill="#fbf6ee" fill-opacity="0.7" stroke="#5b4336" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- coffee rising inside glass carafe -->
+        <g clip-path="url(#carafeInterior)">
+          <rect class="intro-carafe-liquid" x="150" y="138" width="160" height="140" fill="url(#introCoffeeGrad)"/>
+          <ellipse class="intro-carafe-surface" cx="228" cy="138" rx="54" ry="6" fill="#9E572E" fill-opacity="0.8"/>
+        </g>
 
-      <!-- coffee fill -->
-      <g clip-path="url(#potClip)">
-        <g class="pot-fill">
-          <rect x="30" y="196" width="200" height="120" fill="url(#coffeeFill)"/>
-          <ellipse class="pot-surface" cx="130" cy="196" rx="100" ry="5" fill="#7a4526"/>
-          <ellipse class="pot-ripple" cx="130" cy="196" rx="10" ry="2.4" fill="none" stroke="#c08a55" stroke-width="1.2"/>
+        <!-- glass carafe silhouette -->
+        <path d="M188 124c-4 18-24 34-28 66-4 32 8 64 32 74 14 6 58 6 72 0 24-10 36-42 32-74-4-32-24-48-28-66z" fill="url(#introGlassSheen)" stroke="#F7EEDB" stroke-opacity="0.65" stroke-width="2"/>
+        <!-- spout -->
+        <path d="M266 124l15-3-10 14" fill="none" stroke="#F7EEDB" stroke-opacity="0.7" stroke-width="2" stroke-linejoin="round"/>
+        <!-- brass & black collar -->
+        <rect x="184" y="114" width="88" height="13" rx="3" fill="#1C1410" stroke="#DDA148" stroke-width="1.6"/>
+        <!-- black handle on left -->
+        <path d="M185 126h-26c-12 0-18 10-16 24l10 68c2 12 10 18 22 18h14" fill="none" stroke="#18110E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M185 126h-26c-12 0-18 10-16 24l10 68c2 12 10 18 22 18h14" fill="none" stroke="#5E4638" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- cup measurement lines -->
+        <g stroke="#F7EEDB" stroke-opacity="0.68" stroke-width="1.3" font-family="IBM Plex Mono, monospace" font-size="9" fill="#F7EEDB" fill-opacity="0.75">
+          <line x1="254" y1="168" x2="266" y2="168"/><text x="242" y="171">8</text>
+          <line x1="258" y1="194" x2="270" y2="194"/><text x="246" y="197">6</text>
+          <line x1="258" y1="220" x2="270" y2="220"/><text x="246" y="223">4</text>
+          <line x1="254" y1="246" x2="266" y2="246"/><text x="242" y="249">2</text>
         </g>
       </g>
 
-      <!-- measurement markings -->
-      <g class="pot-marks" stroke="#f3dfc4" stroke-width="2" stroke-linecap="round" fill="#5b4336" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">
-        <path d="M150 178h16"/><text x="173" y="182" stroke="none">8</text>
-        <path d="M152 208h14"/><text x="173" y="212" stroke="none">6</text>
-        <path d="M152 238h14"/><text x="173" y="242" stroke="none">4</text>
-        <path d="M150 268h16"/><text x="173" y="272" stroke="none">2</text>
-        <text x="146" y="158" stroke="none" font-size="9" letter-spacing="1">CUPS</text>
+      <!-- Act 2: Pouring Coffee Arc from Carafe Spout into Ceramic Mug -->
+      <path class="intro-pour-arc" d="M332 132 Q 392 146 401 232" fill="none" stroke="#B8622E" stroke-width="6.5" stroke-linecap="round"/>
+
+      <!-- Act 2 & 3: Ceramic Cafe Mug + Illustrated Hand -->
+      <g class="intro-mug-assembly">
+        <!-- rising steam above mug -->
+        <g class="intro-mug-steam" fill="none" stroke="#F7EEDB" stroke-opacity="0.75" stroke-width="2.4" stroke-linecap="round">
+          <path class="s-wisp sw1" d="M386 190c-9-13 9-20 0-34"/>
+          <path class="s-wisp sw2" d="M404 184c-9-13 9-20 0-34"/>
+          <path class="s-wisp sw3" d="M422 190c-9-13 9-20 0-34"/>
+        </g>
+
+        <!-- mug handle -->
+        <path d="M440 218h14a14 14 0 0 1 0 28h-14" fill="none" stroke="#F7EEDB" stroke-width="8" stroke-linecap="round"/>
+        <path d="M440 218h14a14 14 0 0 1 0 28h-14" fill="none" stroke="#C84B31" stroke-width="2.2" stroke-linecap="round"/>
+
+        <!-- mug body -->
+        <path d="M366 206h74v48c0 16-12 26-26 26h-22c-14 0-26-10-26-26z" fill="#F7EEDB" stroke="#18100C" stroke-width="2.2"/>
+        <!-- terracotta glaze stripe -->
+        <path d="M367 244h72v10c0 13-10 25-25 25h-22c-15 0-25-12-25-25z" fill="#C84B31"/>
+        <!-- emerald emblem dot -->
+        <circle cx="403" cy="226" r="6" fill="#1B4D3E" stroke="#DDA148" stroke-width="1.4"/>
+
+        <!-- liquid rising inside mug -->
+        <g clip-path="url(#mugInterior)">
+          <rect class="intro-mug-liquid" x="364" y="210" width="78" height="72" fill="#3B1D0F"/>
+        </g>
+        <!-- mug rim -->
+        <ellipse cx="403" cy="206" rx="37" ry="6.5" fill="#EFE3C9" stroke="#18100C" stroke-width="2"/>
+        <ellipse class="intro-mug-crema" cx="403" cy="207" rx="31" ry="4.5" fill="#6F381B"/>
+
+        <!-- Act 3: Stylized warm hand reaching in to grip handle and carry mug to desk -->
+        <g class="intro-hand">
+          <!-- forearm sleeve in cafe emerald -->
+          <path d="M518 202 L610 186 L618 232 L526 244 Z" fill="#1B4D3E" stroke="#DDA148" stroke-opacity="0.55" stroke-width="1.6"/>
+          <!-- cuff -->
+          <path d="M512 203 L524 201 L531 243 L519 245 Z" fill="#F7EEDB"/>
+          <!-- palm & fingers gripping handle -->
+          <path d="M514 207 C494 204 472 206 456 213 C446 217 444 226 452 230 C460 234 452 239 462 243 C472 247 498 245 520 242 Z" fill="#D99B72" stroke="#5A331C" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- thumb resting on top of handle -->
+          <path d="M482 212 C468 204 452 204 446 212 C443 216 449 221 458 220 C466 219 474 220 482 220" fill="#E3A982" stroke="#5A331C" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
       </g>
-
-      <!-- glass highlights -->
-      <path d="M66 190c-4 22-2 52 8 74" stroke="#ffffff" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <path d="M186 196c4 18 2 40-4 56" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-
-      <!-- collar band and black handle -->
-      <path d="M76 126h108" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/>
-      <path d="M184 132c40 0 52 30 50 70-2 40-18 72-50 84" fill="none" stroke="#1a1a1a" stroke-width="13" stroke-linecap="round"/>
-      <path d="M186 140c30 4 40 28 38 60" fill="none" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M182 126c6 0 10 4 10 9v6" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
-      <!-- base -->
-      <ellipse cx="130" cy="296" rx="60" ry="5" fill="#000" opacity="0.08"/>
     </svg>
-    <p class="brew-label" id="brew-label">Brewing your cup<span class="brew-dots"><span>.</span><span>.</span><span>.</span></span></p>
-    <p class="brew-sub">Anderson Talent Advisory</p>
+
+    <div class="intro-caption-bar">
+      <p class="intro-caption" id="intro-caption">Brewing a fresh pot...</p>
+      <div class="intro-acts" aria-hidden="true">
+        <span class="intro-act-dot is-active" data-act="1">01 Brewing</span>
+        <span class="intro-act-dot" data-act="2">02 Pouring</span>
+        <span class="intro-act-dot" data-act="3">03 To the Desk</span>
+      </div>
+    </div>
   </div>
 </div>
-<div class="paper-grain" aria-hidden="true"></div>
+
+<!-- ================= MINI PAGE-FLIP / POUR TRANSITION ================= -->
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- ================= TOP CAFE BAR ================= -->
 <header class="site-header">
-  <div class="awning" aria-hidden="true"></div>
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="Anderson Talent Advisory, back to top">
       <span class="brand-stamp" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="44" height="44" focusable="false">
-          <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1.5 2.2"/>
-          <path d="M14 20h16v7.5a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M30 22.5h2.2a3 3 0 0 1 0 6H30" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M12.5 36.5h19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M19 16.5c-1.2-1.6 1.2-2.4 0-4M24.5 16.5c-1.2-1.6 1.2-2.4 0-4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+        <svg viewBox="0 0 36 36" width="32" height="32">
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#1B4D3E" stroke="#DDA148" stroke-width="1.6"/>
+          <path d="M10 15h13v7a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 10 22v-7z" fill="#F7EEDB"/>
+          <path d="M23 16.5h2.2a2.8 2.8 0 0 1 0 5.6H23" fill="none" stroke="#F7EEDB" stroke-width="1.8"/>
+          <path d="M14 12c-1-1.3 1-2.2 0-3.6M18 11.5c-1-1.3 1-2.2 0-3.6" fill="none" stroke="#DDA148" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
       </span>
       <span class="brand-text">
@@ -125,654 +208,778 @@
         <span class="brand-role">Ezra Anderson | Recruiting Leadership</span>
       </span>
     </a>
+
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="#menu"><span class="nav-num">01</span>House Menu</a></li>
-        <li><a href="#track-record"><span class="nav-num">02</span>Track Record</a></li>
-        <li><a href="#roles"><span class="nav-num">03</span>Role Menu</a></li>
-        <li><a href="#previews"><span class="nav-num">04</span>Listening Bar</a></li>
-        <li><a class="nav-cta" href="#contact">Grab a Coffee</a></li>
+        <li><a href="#table-view">Table View</a></li>
+        <li><a href="#resume-binder" data-jump-page="0">Resume Binder</a></li>
+        <li><a href="#resume-binder" data-jump-page="1">Track Record</a></li>
+        <li><a href="#resume-binder" data-jump-page="3">Role Menu</a></li>
+        <li><a class="nav-cta" href="#resume-binder" data-jump-page="5">Grab a Coffee</a></li>
       </ul>
     </nav>
-    <p class="brew-badge"><span class="brew-dot" aria-hidden="true"></span>Now Brewing <span aria-hidden="true">&middot;</span> Southern California</p>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="nav-toggle-label">Menu</span>
-    </button>
+
+    <div class="header-controls">
+      <button class="jazz-pill" id="header-jazz-btn" type="button" aria-pressed="false" title="Play or pause free coffee-shop jazz">
+        <span class="mini-vinyl" aria-hidden="true"></span>
+        <span class="jazz-pill-label">Play Cafe Jazz</span>
+      </button>
+      <button class="replay-pill" id="header-replay-intro" type="button">Replay Intro</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="main">
-  <!-- ================= HERO: THE COUNTER ================= -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow hero-anim"><span class="eyebrow-rule" aria-hidden="true"></span>The Counter / Welcome In<span class="eyebrow-rule" aria-hidden="true"></span></p>
-        <h1 id="hero-title" class="hero-anim">Ezra <em>Anderson</em></h1>
-        <p class="hero-kicker hero-anim">Talent Acquisition &amp; Recruiting Leadership</p>
-        <p class="hero-tagline hero-anim">Built around people.</p>
-        <p class="hero-lead hero-anim">
-          I build recruiting programs from the ground up, close technical and campus searches, and give executives a clear view of pipeline, speed, and quality.
-        </p>
-        <p class="hero-support hero-anim">
-          11+ years of full-cycle recruiting. Three programs built from scratch. Hiring engines that cut time-to-hire roughly in half.
-        </p>
-        <div class="hero-actions hero-anim">
-          <a class="btn btn-primary" href="#contact">Grab a Coffee <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-outline" href="#menu">View the Menu</a>
-        </div>
-        <p class="hero-location hero-anim"><span class="mono">Serving</span> Southern California | Santa Barbara, Los Angeles, and Remote US</p>
+  <!-- ================= AMBIENT CAFE BACKDROP ================= -->
+  <div class="cafe-room-backdrop" aria-hidden="true">
+    <div class="pendant-lamp lamp-left"></div>
+    <div class="pendant-lamp lamp-right"></div>
+    <div class="window-rays"></div>
+    <div class="bokeh-field">
+      <span class="bokeh b1"></span>
+      <span class="bokeh b2"></span>
+      <span class="bokeh b3"></span>
+      <span class="bokeh b4"></span>
+      <span class="bokeh b5"></span>
+    </div>
+  </div>
+
+  <!-- ================= POV COFFEE TABLE HERO ================= -->
+  <section class="pov-table-section" id="table-view" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="cafe-ambiance-strip">
+        <span class="ambiance-pill"><span class="live-dot" aria-hidden="true"></span>Busy Cafe &middot; Southern California</span>
+        <span class="ambiance-meta">Serving Santa Barbara, Los Angeles, and Remote US</span>
       </div>
 
-      <div class="hero-visual hero-anim">
-        <div class="coffee-art" aria-hidden="true">
-          <svg viewBox="0 0 560 520" width="560" height="520" role="presentation" focusable="false">
-            <defs>
-              <linearGradient id="carafe" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
-                <stop offset="0.35" stop-color="#fbf6ee" stop-opacity="0.45"/>
-                <stop offset="1" stop-color="#d9c7b2" stop-opacity="0.5"/>
-              </linearGradient>
-              <linearGradient id="brew" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#5a3019"/>
-                <stop offset="1" stop-color="#2a160d"/>
-              </linearGradient>
-              <linearGradient id="dripper" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stop-color="#c9734a"/>
-                <stop offset="0.45" stop-color="#b56233"/>
-                <stop offset="1" stop-color="#7e3f1e"/>
-              </linearGradient>
-              <linearGradient id="cup" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stop-color="#fffdf8"/>
-                <stop offset="0.6" stop-color="#f1e7d8"/>
-                <stop offset="1" stop-color="#dccbb5"/>
-              </linearGradient>
-              <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#6b442c"/>
-                <stop offset="1" stop-color="#3d2519"/>
-              </linearGradient>
-              <radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
-                <stop offset="0" stop-color="#e9c9a0" stop-opacity="0.55"/>
-                <stop offset="1" stop-color="#e9c9a0" stop-opacity="0"/>
-              </radialGradient>
-              <clipPath id="carafeClip">
-                <path d="M206 282h120l-8 118a14 14 0 0 1-14 12h-76a14 14 0 0 1-14-12z"/>
-              </clipPath>
-            </defs>
+      <div class="tabletop-grid">
+        <!-- LEFT / CENTER: OPEN LAPTOP (RECRUITER'S DESK POV) -->
+        <div class="laptop-rig">
+          <div class="laptop-lid">
+            <div class="laptop-camera" aria-hidden="true"></div>
+            <div class="laptop-screen">
+              <div class="screen-chrome">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="chrome-title">ezra-anderson.workspace &middot; recruiting-os</span>
+                <span class="chrome-status">Open for 2027 Leadership</span>
+              </div>
 
-            <circle cx="280" cy="250" r="235" fill="url(#glow)"/>
-            <!-- botanical sprigs -->
-            <g class="sprig" fill="none" stroke="#4E6553" stroke-width="1.6" stroke-linecap="round" opacity="0.8">
-              <path d="M74 420C60 360 66 300 96 250"/>
-              <path d="M80 386c-18-6-28-22-26-40 18 4 28 20 26 40z" fill="#4E6553" fill-opacity="0.22"/>
-              <path d="M84 352c18-8 26-24 22-42-18 6-26 24-22 42z" fill="#4E6553" fill-opacity="0.22"/>
-              <path d="M92 318c-18-4-30-18-30-36 18 2 30 18 30 36z" fill="#4E6553" fill-opacity="0.22"/>
-              <path d="M500 150c14-34 10-70-12-100"/>
-              <path d="M494 122c16-4 26-18 26-34-16 2-26 16-26 34z" fill="#4E6553" fill-opacity="0.22"/>
-              <path d="M490 92c-16-6-24-20-22-36 16 4 24 20 22 36z" fill="#4E6553" fill-opacity="0.22"/>
-            </g>
+              <div class="screen-body">
+                <p class="screen-eyebrow">Recruiter Desk POV &middot; Anderson Talent Advisory</p>
+                <h1 id="hero-title" class="screen-headline">Ezra <em>Anderson</em></h1>
+                <p class="screen-subtitle">Talent Acquisition &amp; Recruiting Leadership <span class="sep">|</span> Built around people.</p>
+                <p class="screen-lead">
+                  I build recruiting programs from the ground up, close technical and campus searches, and give executives a clear view of pipeline, speed, and quality. 11+ years of full-cycle recruiting. Three programs built from scratch. Hiring engines that cut time-to-hire roughly in half.
+                </p>
 
-            <!-- carafe -->
-            <g class="carafe">
-              <path d="M206 282h120l-8 118a14 14 0 0 1-14 12h-76a14 14 0 0 1-14-12z" fill="url(#carafe)" stroke="#6b4a36" stroke-width="2.2" stroke-linejoin="round"/>
-              <g clip-path="url(#carafeClip)">
-                <rect x="200" y="330" width="132" height="90" fill="url(#brew)"/>
-                <ellipse cx="266" cy="330" rx="64" ry="5" fill="#7a4526"/>
-                <path d="M232 342c0 22 2 44 4 64" stroke="#fff" stroke-opacity="0.18" stroke-width="4" stroke-linecap="round"/>
-              </g>
-              <path d="M326 300c34 2 40 62 4 78" fill="none" stroke="#6b4a36" stroke-width="2.2"/>
-              <path d="M322 310c20 4 24 44 4 56" fill="none" stroke="#6b4a36" stroke-width="1.2" opacity="0.6"/>
-              <path d="M216 292l-4 104" stroke="#fff" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
-              <path d="M203 280h126" stroke="#6b4a36" stroke-width="3" stroke-linecap="round"/>
-            </g>
+                <div class="screen-assignment">
+                  <span class="assignment-stamp">Current Assignment</span>
+                  <p>Confidential Technology Companies | Corporate Recruiter (Contract), Southern California, July 2026 to Present</p>
+                </div>
 
-            <!-- dripper -->
-            <g class="dripper">
-              <path d="M196 206h140l-46 74h-48z" fill="url(#dripper)" stroke="#6a3518" stroke-width="2" stroke-linejoin="round"/>
-              <g stroke="#f3d8bd" stroke-opacity="0.45" stroke-width="1.4">
-                <path d="M226 212l22 64M246 212l14 64M266 212v64M286 212l-14 64M306 212l-22 64"/>
-              </g>
-              <ellipse cx="266" cy="206" rx="82" ry="12" fill="#c9734a" stroke="#6a3518" stroke-width="2"/>
-              <ellipse cx="266" cy="205" rx="66" ry="8" fill="#3a2014"/>
-              <path d="M222 206c10-8 78-8 88 0-10 6-78 6-88 0z" fill="#5a3019"/>
-              <path d="M336 206h22v10h-26" fill="#b56233" stroke="#6a3518" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M266 280v18" stroke="#5a3019" stroke-width="3" stroke-linecap="round" class="drip-stream"/>
-              <circle cx="266" cy="306" r="2.6" fill="#5a3019" class="drip-drop"/>
-            </g>
+                <!-- QUICK-JUMP COMMAND DOCK -->
+                <div class="quick-dock" aria-label="Quick-jump command dock to flip the resume binder">
+                  <p class="dock-label">Quick-Jump Command Dock <span>Click any button to flip straight to that binder page</span></p>
+                  <div class="dock-grid">
+                    <button class="dock-btn is-active" type="button" data-jump-page="0"><span class="dock-num">01</span>Overview</button>
+                    <button class="dock-btn" type="button" data-jump-page="1"><span class="dock-num">02</span>Track Record</button>
+                    <button class="dock-btn" type="button" data-jump-page="2"><span class="dock-num">03</span>Capabilities</button>
+                    <button class="dock-btn" type="button" data-jump-page="3"><span class="dock-num">04</span>Role Menu</button>
+                    <button class="dock-btn" type="button" data-jump-page="4"><span class="dock-num">05</span>Video &amp; Podcast</button>
+                    <button class="dock-btn dock-btn-accent" type="button" data-jump-page="5"><span class="dock-num">06</span>Grab a Coffee</button>
+                  </div>
+                </div>
 
-            <!-- kettle spout hint -->
-            <g class="kettle" fill="none" stroke="#3a2a22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M352 120c30 6 56 22 70 48"/>
-              <path d="M418 166l10 8"/>
-            </g>
-            <path d="M430 180c0 14-2 20 0 28" stroke="#b56233" stroke-width="2.2" stroke-linecap="round" class="pour-stream" opacity="0.0"/>
-
-            <!-- steam over dripper -->
-            <g class="steam steam-dripper" fill="none" stroke="#7a563e" stroke-width="2.8" stroke-linecap="round" opacity="0.85">
-              <path class="wisp w1" d="M244 190c-8-12 8-20 0-32s8-20 0-32"/>
-              <path class="wisp w2" d="M266 186c-8-12 8-20 0-32s8-20 0-32"/>
-              <path class="wisp w3" d="M288 190c-8-12 8-20 0-32s8-20 0-32"/>
-            </g>
-
-            <!-- cup and saucer -->
-            <g class="cup">
-              <ellipse cx="408" cy="414" rx="96" ry="14" fill="#e6d8c4" stroke="#6b4a36" stroke-width="2"/>
-              <ellipse cx="408" cy="411" rx="62" ry="7" fill="none" stroke="#b56233" stroke-opacity="0.55" stroke-width="1.2"/>
-              <path d="M344 318h128v52a46 46 0 0 1-46 40h-36a46 46 0 0 1-46-40z" fill="url(#cup)" stroke="#6b4a36" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M472 332h10a20 20 0 0 1 0 40h-12" fill="none" stroke="#6b4a36" stroke-width="2.2"/>
-              <ellipse cx="408" cy="318" rx="64" ry="11" fill="#fbf6ee" stroke="#6b4a36" stroke-width="2.2"/>
-              <ellipse cx="408" cy="319" rx="54" ry="8" fill="#4a2a18"/>
-              <!-- latte art -->
-              <g fill="#e9d3b4" opacity="0.95">
-                <path d="M408 313c-10 0-18 3-22 6 6 0 10-1 14-2-4 3-8 5-12 6 8 1 14-1 20-4 6 3 12 5 20 4-4-1-8-3-12-6 4 1 8 2 14 2-4-3-12-6-22-6z"/>
-                <path d="M408 326c-3-4-3-8 0-12 3 4 3 8 0 12z"/>
-              </g>
-              <path d="M354 330c0 20 2 40 8 56" stroke="#fff" stroke-opacity="0.75" stroke-width="3.5" stroke-linecap="round"/>
-            </g>
-            <g class="steam steam-cup" fill="none" stroke-linecap="round">
-              <path class="steam-halo h1" d="M386 306c-14-16 14-26 0-44s14-28 0-46 10-26 2-40" stroke="#ffffff" stroke-width="9" opacity="0.55"/>
-              <path class="steam-halo h2" d="M412 302c-14-16 14-26 0-44s14-28 0-46 10-26 2-40" stroke="#ffffff" stroke-width="9" opacity="0.55"/>
-              <path class="steam-halo h3" d="M436 308c-14-16 14-26 0-44s14-28 0-46 10-26 2-40" stroke="#ffffff" stroke-width="9" opacity="0.55"/>
-              <path class="wisp w1" d="M386 306c-14-16 14-26 0-44s14-28 0-46 10-26 2-40" stroke="#7a563e" stroke-width="3.2"/>
-              <path class="wisp w2" d="M412 302c-14-16 14-26 0-44s14-28 0-46 10-26 2-40" stroke="#7a563e" stroke-width="3.2"/>
-              <path class="wisp w3" d="M436 308c-14-16 14-26 0-44s14-28 0-46 10-26 2-40" stroke="#7a563e" stroke-width="3.2"/>
-            </g>
-
-            <!-- beans -->
-            <g class="beans" fill="#4a2a18">
-              <g transform="translate(120 436) rotate(-20)"><ellipse rx="11" ry="7.5"/><path d="M-8 0c4-4 12 4 16 0" fill="none" stroke="#c99a6a" stroke-width="1.4"/></g>
-              <g transform="translate(150 452) rotate(25)"><ellipse rx="11" ry="7.5"/><path d="M-8 0c4-4 12 4 16 0" fill="none" stroke="#c99a6a" stroke-width="1.4"/></g>
-              <g transform="translate(96 456) rotate(8)"><ellipse rx="10" ry="7"/><path d="M-7 0c4-4 11 4 14 0" fill="none" stroke="#c99a6a" stroke-width="1.4"/></g>
-            </g>
-
-            <!-- wooden counter -->
-            <rect x="20" y="438" width="520" height="26" rx="3" fill="url(#wood)"/>
-            <path d="M30 447h500M40 456h480" stroke="#8a5a3a" stroke-opacity="0.45" stroke-width="1"/>
-            <rect x="20" y="464" width="520" height="8" fill="#2a1812"/>
-          </svg>
+                <!-- VERIFIED KPI STRIP -->
+                <ul class="screen-kpis" aria-label="Verified career metrics">
+                  <li><strong>11+ yrs</strong><span>Full-cycle</span></li>
+                  <li><strong>3</strong><span>0-to-1 builds</span></li>
+                  <li><strong>2 wks</strong><span>Time to fill</span></li>
+                  <li><strong>20 / mo</strong><span>Peak hires</span></li>
+                  <li><strong>90%</strong><span>Acceptance</span></li>
+                  <li><strong>7</strong><span>Direct reports</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base" aria-hidden="true">
+            <div class="laptop-notch"></div>
+          </div>
         </div>
 
-        <!-- letterboard -->
-        <aside class="letterboard" aria-label="House specials: headline impact metrics">
-          <div class="letterboard-inner">
-            <p class="letterboard-top"><span>Est. Practice</span><span>House Specials</span></p>
-            <p class="letterboard-title">Today on the Board</p>
-            <ul class="letterboard-list">
-              <li><span class="lb-value">11+ yrs</span><span class="lb-dots" aria-hidden="true"></span><span class="lb-label">Full-cycle recruiting</span></li>
-              <li><span class="lb-value">3</span><span class="lb-dots" aria-hidden="true"></span><span class="lb-label">0-to-1 programs built</span></li>
-              <li><span class="lb-value">2 wks</span><span class="lb-dots" aria-hidden="true"></span><span class="lb-label">Avg time to fill, ~50% faster</span></li>
-              <li><span class="lb-value">20 / mo</span><span class="lb-dots" aria-hidden="true"></span><span class="lb-label">Peak hires</span></li>
-              <li><span class="lb-value">90%</span><span class="lb-dots" aria-hidden="true"></span><span class="lb-label">Offer acceptance</span></li>
-              <li><span class="lb-value">7</span><span class="lb-dots" aria-hidden="true"></span><span class="lb-label">Direct reports</span></li>
-            </ul>
-            <p class="letterboard-foot">Fresh pours &middot; Built from scratch</p>
+        <!-- RIGHT: STEAMING CERAMIC MUG + CAFE JAZZ TURNTABLE -->
+        <aside class="table-props" aria-label="Coffee mug and Cafe Jazz audio player">
+          <!-- Steaming Ceramic Mug on Coaster -->
+          <div class="mug-coaster-stage">
+            <svg class="table-mug-svg" viewBox="0 0 240 220" width="240" height="220" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="coasterShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#090503" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#090503" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="mugCeramic" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#F7EEDB"/>
+                  <stop offset="68%" stop-color="#EDE0C4"/>
+                  <stop offset="100%" stop-color="#D7C39F"/>
+                </linearGradient>
+                <linearGradient id="mugGlaze" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#D9573B"/>
+                  <stop offset="65%" stop-color="#C84B31"/>
+                  <stop offset="100%" stop-color="#9A341F"/>
+                </linearGradient>
+              </defs>
+
+              <!-- lush continuous rising steam curls -->
+              <g class="mug-steam-group" fill="none" stroke-linecap="round">
+                <path class="steam-halo sh1" d="M96 96c-12-16 14-26 0-44s12-22 0-34" stroke="#F7EEDB" stroke-opacity="0.32" stroke-width="6"/>
+                <path class="steam-halo sh2" d="M120 90c-12-16 14-26 0-44s12-22 0-34" stroke="#F7EEDB" stroke-opacity="0.32" stroke-width="6"/>
+                <path class="steam-halo sh3" d="M144 96c-12-16 14-26 0-44s12-22 0-34" stroke="#F7EEDB" stroke-opacity="0.32" stroke-width="6"/>
+                <path class="steam-wisp sw1" d="M96 96c-12-16 14-26 0-44s12-22 0-34" stroke="#F7EEDB" stroke-opacity="0.82" stroke-width="2.6"/>
+                <path class="steam-wisp sw2" d="M120 90c-12-16 14-26 0-44s12-22 0-34" stroke="#DDA148" stroke-opacity="0.85" stroke-width="2.6"/>
+                <path class="steam-wisp sw3" d="M144 96c-12-16 14-26 0-44s12-22 0-34" stroke="#F7EEDB" stroke-opacity="0.82" stroke-width="2.6"/>
+              </g>
+
+              <!-- tabletop shadow & cork/brass coaster -->
+              <ellipse cx="122" cy="196" rx="88" ry="18" fill="url(#coasterShadow)"/>
+              <ellipse cx="120" cy="188" rx="76" ry="15" fill="#7D4F2D" stroke="#DDA148" stroke-width="1.8"/>
+              <ellipse cx="120" cy="186" rx="68" ry="11" fill="none" stroke="#3B2314" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+
+              <!-- mug handle -->
+              <path d="M168 118h18a17 17 0 0 1 0 34h-18" fill="none" stroke="#F7EEDB" stroke-width="10" stroke-linecap="round"/>
+              <path d="M168 118h18a17 17 0 0 1 0 34h-18" fill="none" stroke="#C84B31" stroke-width="2.6" stroke-linecap="round"/>
+
+              <!-- ceramic mug body -->
+              <path d="M72 104h96v56c0 20-16 32-34 32h-28c-18 0-34-12-34-32z" fill="url(#mugCeramic)" stroke="#18100C" stroke-width="2.2"/>
+              <!-- terracotta dipped base -->
+              <path d="M73 148h94v12c0 18-15 31-33 31h-28c-18 0-33-13-33-31z" fill="url(#mugGlaze)"/>
+              <!-- emerald & brass stamp on mug -->
+              <circle cx="120" cy="129" r="10" fill="#1B4D3E" stroke="#DDA148" stroke-width="1.6"/>
+              <text x="120" y="133" text-anchor="middle" font-family="Fraunces, serif" font-size="10" font-weight="700" fill="#F7EEDB">A</text>
+
+              <!-- rim and dark coffee crema -->
+              <ellipse cx="120" cy="104" rx="48" ry="9" fill="#EFE3C9" stroke="#18100C" stroke-width="2"/>
+              <ellipse cx="120" cy="105" rx="41" ry="6.2" fill="#3C1E10"/>
+              <path d="M96 105c8-3 18-3 28 0s16 2 22-1" fill="none" stroke="#B66B37" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <p class="mug-caption">Fresh Pour &middot; House Roast</p>
+          </div>
+
+          <!-- Interactive Cafe Jazz Turntable Widget -->
+          <div class="turntable-card" id="turntable-card">
+            <div class="turntable-head">
+              <div>
+                <p class="tt-eyebrow">Now Playing &middot; Vinyl Deck</p>
+                <h2 class="tt-title">Coffee Shop Jazz</h2>
+              </div>
+              <span class="tt-badge" id="jazz-status-badge">Ready</span>
+            </div>
+
+            <div class="turntable-platter-row">
+              <div class="vinyl-stage" aria-hidden="true">
+                <div class="vinyl-disc" id="vinyl-disc">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-label">
+                    <span>JAZZ</span>
+                    <small>33 RPM</small>
+                  </div>
+                </div>
+                <div class="tonearm" id="tonearm"></div>
+              </div>
+
+              <div class="turntable-controls">
+                <button class="tt-play-btn" id="table-jazz-btn" type="button" aria-pressed="false">
+                  <span class="tt-play-icon" aria-hidden="true">&#9654;</span>
+                  <span id="table-jazz-label">Play Cafe Jazz</span>
+                </button>
+
+                <label class="tt-volume-wrap" for="jazz-volume">
+                  <span>Volume</span>
+                  <input id="jazz-volume" type="range" min="0" max="100" value="48" />
+                </label>
+
+                <label class="tt-murmur-toggle" for="cafe-murmur">
+                  <input id="cafe-murmur" type="checkbox" checked />
+                  <span>Soft Cafe Murmur</span>
+                </label>
+              </div>
+            </div>
+
+            <p class="tt-foot">100% free Web Audio Rhodes, walking bass, brushed ride &amp; cafe warmth.</p>
           </div>
         </aside>
       </div>
     </div>
-
-    <div class="wrap">
-      <div class="current-ticket reveal">
-        <p class="ticket-label"><span class="brew-dot" aria-hidden="true"></span>Current assignment</p>
-        <p class="ticket-role">Confidential Technology Companies | Corporate Recruiter (Contract), Southern California, July 2026 to Present</p>
-        <ul class="ticket-points">
-          <li>24+ concurrent evergreen reqs</li>
-          <li>CEO and CFO reporting</li>
-          <li>Leadership of 1 - 5 junior recruiters</li>
-          <li>Rebuilding HR and recruiting for 2027 growth</li>
-        </ul>
-      </div>
-    </div>
   </section>
 
-  <!-- ================= HOUSE MENU ================= -->
-  <section class="section menu" id="menu" aria-labelledby="menu-title">
+  <!-- ================= INTERACTIVE 3D FLIP-BOOK RESUME MENU BINDER ================= -->
+  <section class="binder-section" id="resume-binder" aria-labelledby="binder-heading">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>House Menu<span class="eyebrow-rule" aria-hidden="true"></span></p>
-        <h2 id="menu-title">Five ways I help hiring teams</h2>
-        <p class="section-lead">Practical skills for teams that need a builder, a closer, and a clear operator in the same seat. Choose a pour to see the deliverables, operating cadence, and outcomes.</p>
-      </div>
-
-      <div class="tasting-menu reveal">
-        <div class="tasting-tabs" role="tablist" aria-label="Capability areas" aria-orientation="vertical">
-          <button class="tasting-tab is-active" type="button" role="tab" id="cap-tab-1" aria-controls="cap-panel-1" aria-selected="true">
-            <span class="tm-num">01</span><span class="tm-name">0-to-1 Program Builds</span><span class="tm-dots" aria-hidden="true"></span><span class="tm-note">Signature</span>
-          </button>
-          <button class="tasting-tab" type="button" role="tab" id="cap-tab-2" aria-controls="cap-panel-2" aria-selected="false" tabindex="-1">
-            <span class="tm-num">02</span><span class="tm-name">Technical, AI/ML and Executive Search</span><span class="tm-dots" aria-hidden="true"></span><span class="tm-note">Single origin</span>
-          </button>
-          <button class="tasting-tab" type="button" role="tab" id="cap-tab-3" aria-controls="cap-panel-3" aria-selected="false" tabindex="-1">
-            <span class="tm-num">03</span><span class="tm-name">Campus and Early-Career</span><span class="tm-dots" aria-hidden="true"></span><span class="tm-note">Slow grown</span>
-          </button>
-          <button class="tasting-tab" type="button" role="tab" id="cap-tab-4" aria-controls="cap-panel-4" aria-selected="false" tabindex="-1">
-            <span class="tm-num">04</span><span class="tm-name">Screening and Operations</span><span class="tm-dots" aria-hidden="true"></span><span class="tm-note">High volume</span>
-          </button>
-          <button class="tasting-tab" type="button" role="tab" id="cap-tab-5" aria-controls="cap-panel-5" aria-selected="false" tabindex="-1">
-            <span class="tm-num">05</span><span class="tm-name">Global Team Leadership</span><span class="tm-dots" aria-hidden="true"></span><span class="tm-note">House blend</span>
-          </button>
+      <div class="binder-intro-bar">
+        <div>
+          <p class="section-eyebrow">On the Table &middot; Interactive Resume Menu</p>
+          <h2 id="binder-heading" class="section-title">The Emerald Resume Binder</h2>
         </div>
-
-        <div class="tasting-panels">
-          <article class="tasting-panel is-active" role="tabpanel" id="cap-panel-1" aria-labelledby="cap-tab-1" tabindex="0">
-            <p class="panel-stamp">No. 01 <span aria-hidden="true">&middot;</span> Signature pour</p>
-            <h3>0-to-1 Recruiting Program Builds</h3>
-            <p class="panel-summary">Built recruiting engines from scratch at Confidential Technology Companies, Acima, and Thousand Pines, cutting time-to-hire about 50% while establishing repeatable intake, structured rubrics, ATS workflows, and executive CEO and CFO reporting.</p>
-            <div class="dossier-grid">
-              <div><p class="dossier-label">Deliverables</p><ul>
-                <li>Repeatable intake and hiring-manager kickoff</li>
-                <li>Structured interview rubrics</li>
-                <li>ATS workflows from requisition to offer</li>
-                <li>CEO and CFO reporting packs</li>
-              </ul></div>
-              <div><p class="dossier-label">Operating cadence</p><ul>
-                <li>Stand up the process before scaling volume</li>
-                <li>Keep pipeline, speed, and quality visible to executives</li>
-                <li>Rebuild HR and recruiting for 2027 growth in the current assignment</li>
-              </ul></div>
-              <div><p class="dossier-label">Outcomes</p><ul>
-                <li>Three recruiting programs built from scratch</li>
-                <li>Time-to-hire cut about 50% on each build</li>
-                <li>24+ concurrent evergreen reqs in the current contract role</li>
-              </ul></div>
-            </div>
-          </article>
-
-          <article class="tasting-panel" role="tabpanel" id="cap-panel-2" aria-labelledby="cap-tab-2" tabindex="0" hidden>
-            <p class="panel-stamp">No. 02 <span aria-hidden="true">&middot;</span> Single origin</p>
-            <h3>Technical, AI/ML and Executive Search</h3>
-            <p class="panel-summary">Closed 6+ AI/ML/LLM engineer searches in the past 12 months, plus Director of IT, process engineers, process integration and process control engineers, photolithography and deposition engineers, equipment and production technicians, QC inspectors, program managers, account development reps, and corporate recruiters.</p>
-            <div class="dossier-grid">
-              <div><p class="dossier-label">Deliverables</p><ul>
-                <li>AI/ML/LLM engineer search coverage</li>
-                <li>Director of IT and program manager searches</li>
-                <li>Process, photolithography, deposition, equipment, QC, and production hiring</li>
-                <li>Account development and corporate recruiter searches</li>
-              </ul></div>
-              <div><p class="dossier-label">Operating cadence</p><ul>
-                <li>Calibrate the scorecard with the hiring leader first</li>
-                <li>Run a tight technical screen, then a structured interview loop</li>
-                <li>Keep offer conversations moving to protect acceptance</li>
-              </ul></div>
-              <div><p class="dossier-label">Outcomes</p><ul>
-                <li>6+ AI/ML/LLM engineer searches closed in the past 12 months</li>
-                <li>Technical and corporate roles filled across the same search practice</li>
-                <li>90% offer acceptance rate on the high-volume hiring engine</li>
-              </ul></div>
-            </div>
-          </article>
-
-          <article class="tasting-panel" role="tabpanel" id="cap-panel-3" aria-labelledby="cap-tab-3" tabindex="0" hidden>
-            <p class="panel-stamp">No. 03 <span aria-hidden="true">&middot;</span> Slow grown</p>
-            <h3>Campus and Early-Career Recruiting</h3>
-            <p class="panel-summary">About 5 years of university pipeline work, including 86+ professor and faculty partnerships, about 500 students a year across an East Coast territory at Liberty University (2015 - 2018), and 10 - 30 interns per semester with about 70% conversion at a Top 10 U.S. Public Accounting Firm (Nov 2024 - May 2026).</p>
-            <div class="dossier-grid">
-              <div><p class="dossier-label">Deliverables</p><ul>
-                <li>Professor and faculty partnership network</li>
-                <li>Territory campus pipeline and student outreach</li>
-                <li>Internship slate by semester</li>
-                <li>Conversion path from intern to full-time hire</li>
-              </ul></div>
-              <div><p class="dossier-label">Operating cadence</p><ul>
-                <li>Build faculty relationships before the recruiting season</li>
-                <li>Keep a steady student pipeline across the territory</li>
-                <li>Review intern performance against a conversion plan</li>
-              </ul></div>
-              <div><p class="dossier-label">Outcomes</p><ul>
-                <li>86+ professor and faculty partnerships</li>
-                <li>About 500 students a year on the East Coast territory</li>
-                <li>10 - 30 interns per semester with about 70% conversion</li>
-              </ul></div>
-            </div>
-          </article>
-
-          <article class="tasting-panel" role="tabpanel" id="cap-panel-4" aria-labelledby="cap-tab-4" tabindex="0" hidden>
-            <p class="panel-stamp">No. 04 <span aria-hidden="true">&middot;</span> High volume</p>
-            <h3>High-Volume Screening and Recruiting Operations</h3>
-            <p class="panel-summary">Led Tesla AI training project screening, reviewing 200+ resumes a day and running 20+ screening calls a day, plus recruiter training. Built 20+ live recruiting dashboards and daily executive presentations.</p>
-            <div class="dossier-grid">
-              <div><p class="dossier-label">Deliverables</p><ul>
-                <li>High-volume resume review and screen process</li>
-                <li>Recruiter training for the screening standard</li>
-                <li>20+ live recruiting dashboards</li>
-                <li>Daily executive presentations</li>
-              </ul></div>
-              <div><p class="dossier-label">Operating cadence</p><ul>
-                <li>200+ resumes reviewed a day</li>
-                <li>20+ screening calls a day</li>
-                <li>Daily reporting so leaders can see throughput and quality</li>
-              </ul></div>
-              <div><p class="dossier-label">Outcomes</p><ul>
-                <li>20 hires a month with a 2-week average time to fill</li>
-                <li>90% offer acceptance rate</li>
-                <li>A trained screening bench that can hold the daily volume</li>
-              </ul></div>
-            </div>
-          </article>
-
-          <article class="tasting-panel" role="tabpanel" id="cap-panel-5" aria-labelledby="cap-tab-5" tabindex="0" hidden>
-            <p class="panel-stamp">No. 05 <span aria-hidden="true">&middot;</span> House blend</p>
-            <h3>Global and Distributed Team Leadership</h3>
-            <p class="panel-summary">Managed up to 7 direct reports, mentored teams of 1 - 5 junior recruiters, led globally distributed recruiting teams across time zones, and executed international hiring, including the Philippines.</p>
-            <div class="dossier-grid">
-              <div><p class="dossier-label">Deliverables</p><ul>
-                <li>Direct leadership of up to 7 recruiters</li>
-                <li>Mentorship for teams of 1 - 5 junior recruiters</li>
-                <li>Coverage plans across time zones</li>
-                <li>International hiring execution, including the Philippines</li>
-              </ul></div>
-              <div><p class="dossier-label">Operating cadence</p><ul>
-                <li>Set the weekly req load and quality bar</li>
-                <li>Coach junior recruiters on intake, screens, and close</li>
-                <li>Keep distributed teams aligned across time zones</li>
-              </ul></div>
-              <div><p class="dossier-label">Outcomes</p><ul>
-                <li>7 direct reports led</li>
-                <li>Junior recruiters developed into a working bench</li>
-                <li>International hiring completed across distributed teams</li>
-              </ul></div>
-            </div>
-          </article>
-        </div>
+        <p class="binder-hint">Click any tab, menu item, or page corner to flip pages. Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> arrow keys anytime.</p>
       </div>
 
-      <!-- 0-to-1 Hiring Engine letterboard -->
-      <div class="engine reveal" id="engine" aria-labelledby="engine-title">
-        <div class="engine-head">
-          <div>
-            <p class="eyebrow eyebrow-light">The 0-to-1 Hiring Engine</p>
-            <h3 id="engine-title">Cold Start vs. Dialed In</h3>
-            <p class="engine-lead">Toggle the board to compare the same figures before a built recruiting engine and with my program in place.</p>
+      <!-- DIE-CUT INDEX TABS ALONG TOP OF BINDER -->
+      <div class="binder-tabs" role="tablist" aria-label="Resume binder pages">
+        <button class="binder-tab is-active" type="button" role="tab" id="btab-0" aria-selected="true" aria-controls="bpage-0" data-page="0"><span class="btab-num">01</span>Specials</button>
+        <button class="binder-tab" type="button" role="tab" id="btab-1" aria-selected="false" aria-controls="bpage-1" data-page="1" tabindex="-1"><span class="btab-num">02</span>Track Record</button>
+        <button class="binder-tab" type="button" role="tab" id="btab-2" aria-selected="false" aria-controls="bpage-2" data-page="2" tabindex="-1"><span class="btab-num">03</span>Capabilities</button>
+        <button class="binder-tab" type="button" role="tab" id="btab-3" aria-selected="false" aria-controls="bpage-3" data-page="3" tabindex="-1"><span class="btab-num">04</span>Role Menu</button>
+        <button class="binder-tab" type="button" role="tab" id="btab-4" aria-selected="false" aria-controls="bpage-4" data-page="4" tabindex="-1"><span class="btab-num">05</span>Listening Bar</button>
+        <button class="binder-tab" type="button" role="tab" id="btab-5" aria-selected="false" aria-controls="bpage-5" data-page="5" tabindex="-1"><span class="btab-num">06</span>Contact</button>
+      </div>
+
+      <!-- PHYSICAL EMERALD LEATHER & BRASS RING BINDER -->
+      <div class="binder-shell" id="binder-shell">
+        <div class="binder-leather-edge" aria-hidden="true"></div>
+
+        <div class="binder-spread">
+          <!-- LEFT PAGE: TABLE OF CONTENTS / BINDER INDEX -->
+          <aside class="binder-left-page" aria-label="Resume binder table of contents">
+            <div class="page-foil-header">
+              <span class="foil-stamp">Est. Practice</span>
+              <span class="foil-page-count" id="binder-page-indicator">Page 01 / 06</span>
+            </div>
+
+            <h3 class="toc-title">Resume <em>Menu</em></h3>
+            <p class="toc-sub">Select any section to turn the binder directly to that page.</p>
+
+            <ol class="toc-list">
+              <li>
+                <button class="toc-item is-active" type="button" data-jump-page="0">
+                  <span class="toc-num">01</span>
+                  <span class="toc-name">House Specials</span>
+                  <span class="toc-dots" aria-hidden="true"></span>
+                  <span class="toc-tag">Summary</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-item" type="button" data-jump-page="1">
+                  <span class="toc-num">02</span>
+                  <span class="toc-name">The Roast Log</span>
+                  <span class="toc-dots" aria-hidden="true"></span>
+                  <span class="toc-tag">6 Roles</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-item" type="button" data-jump-page="2">
+                  <span class="toc-num">03</span>
+                  <span class="toc-name">House Menu &amp; Engine</span>
+                  <span class="toc-dots" aria-hidden="true"></span>
+                  <span class="toc-tag">5 Pours</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-item" type="button" data-jump-page="3">
+                  <span class="toc-num">04</span>
+                  <span class="toc-name">On the Board</span>
+                  <span class="toc-dots" aria-hidden="true"></span>
+                  <span class="toc-tag">Roles</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-item" type="button" data-jump-page="4">
+                  <span class="toc-num">05</span>
+                  <span class="toc-name">Listening Bar</span>
+                  <span class="toc-dots" aria-hidden="true"></span>
+                  <span class="toc-tag">Previews</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-item" type="button" data-jump-page="5">
+                  <span class="toc-num">06</span>
+                  <span class="toc-name">Grab a Coffee</span>
+                  <span class="toc-dots" aria-hidden="true"></span>
+                  <span class="toc-tag">Contact</span>
+                </button>
+              </li>
+            </ol>
+
+            <div class="toc-education">
+              <p class="toc-edu-label">Education</p>
+              <p class="toc-edu-degree">B.A. in Psychology</p>
+              <p class="toc-edu-school">University of the Cumberlands</p>
+            </div>
+
+            <div class="binder-nav-bar">
+              <button class="binder-nav-btn" id="binder-prev" type="button">&larr; Prev Page</button>
+              <button class="binder-nav-btn binder-nav-next" id="binder-next" type="button">Next Page &rarr;</button>
+            </div>
+          </aside>
+
+          <!-- CENTER SPINE WITH METALLIC BRASS RINGS -->
+          <div class="binder-spine" aria-hidden="true">
+            <span class="brass-ring"></span>
+            <span class="brass-ring"></span>
+            <span class="brass-ring"></span>
           </div>
-          <div class="engine-toggle" role="tablist" aria-label="Hiring engine view">
-            <button class="engine-tab" type="button" role="tab" id="engine-tab-baseline" aria-controls="engine-panel" aria-selected="false" tabindex="-1" data-engine="baseline">Cold Start (Before)</button>
-            <button class="engine-tab is-active" type="button" role="tab" id="engine-tab-program" aria-controls="engine-panel" aria-selected="true" data-engine="program">Dialed In (With My Program)</button>
-          </div>
-        </div>
-        <div class="engine-panel" id="engine-panel" role="tabpanel" aria-labelledby="engine-tab-program">
-          <p class="engine-kicker" id="engine-kicker">Dialed In: With Ezra's Program</p>
-          <div class="engine-rows">
-            <div class="engine-row">
-              <div class="engine-meta"><p class="engine-label">Time to fill</p><p class="engine-note">2-week average after the program is built. The baseline is about twice that pace, consistent with the verified cut of roughly 50%.</p></div>
-              <p class="engine-value" data-baseline="~4 weeks" data-program="2 weeks">2 weeks</p>
-              <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="100" data-program="50" style="--w:50%"></span></div>
-            </div>
-            <div class="engine-row">
-              <div class="engine-meta"><p class="engine-label">Hiring velocity</p><p class="engine-note">Standing monthly close rate once the engine is running.</p></div>
-              <p class="engine-value" data-baseline="Unbuilt pace" data-program="20 / month">20 / month</p>
-              <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="28" data-program="100" style="--w:100%"></span></div>
-            </div>
-            <div class="engine-row">
-              <div class="engine-meta"><p class="engine-label">Offer acceptance</p><p class="engine-note">Verified acceptance rate on the high-volume hiring engine.</p></div>
-              <p class="engine-value" data-baseline="No set rate" data-program="90%">90%</p>
-              <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="22" data-program="90" style="--w:90%"></span></div>
-            </div>
-            <div class="engine-row">
-              <div class="engine-meta"><p class="engine-label">Direct reports</p><p class="engine-note">Recruiting bench led once the program is staffed.</p></div>
-              <p class="engine-value" data-baseline="No bench yet" data-program="7">7</p>
-              <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="12" data-program="70" style="--w:70%"></span></div>
-            </div>
-            <div class="engine-row">
-              <div class="engine-meta"><p class="engine-label">Evergreen reqs</p><p class="engine-note">Concurrent open requisitions carried in the current assignment.</p></div>
-              <p class="engine-value" data-baseline="Ad hoc load" data-program="24+">24+</p>
-              <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="18" data-program="96" style="--w:96%"></span></div>
-            </div>
-            <div class="engine-row">
-              <div class="engine-meta"><p class="engine-label">Recruiting dashboards</p><p class="engine-note">Live operating views used for daily executive reporting.</p></div>
-              <p class="engine-value" data-baseline="No live set" data-program="20+">20+</p>
-              <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="10" data-program="88" style="--w:88%"></span></div>
-            </div>
-          </div>
-          <p class="engine-source">Program figures are the verified results. Baseline time to fill is shown as about twice the 2-week average, matching the verified cut of roughly 50%. Other baseline rows describe the unbuilt state of a 0-to-1 program.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================= THE PRACTICE ================= -->
-  <section class="section about" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div class="reveal">
-        <p class="eyebrow eyebrow-left">The practice</p>
-        <h2 id="about-title">A recruiting leader hiring teams can trust with hard searches and the operating system behind them.</h2>
-      </div>
-      <div class="about-copy reveal">
-        <p>Hiring managers, Heads of Talent, founders, and executives use this site alongside my resume. I work where a recruiter has to close roles and also build the machine: intake, structured rubrics, ATS workflows, dashboards, and reporting that leadership can use.</p>
-        <p>My work covers Senior, Lead, and Staff Recruiter seats, Recruiting Manager and Director of Talent Acquisition roles, Campus and University Recruiting, and Entertainment and Tech Recruiting. The through line is simple: stand up a repeatable process, fill the roles, and show the numbers.</p>
-      </div>
-    </div>
-  </section>
+          <!-- RIGHT PAGE STAGE WITH 3D TURNING LEAF -->
+          <div class="binder-right-stage" id="binder-stage">
+            <!-- 3D animated flipping leaf overlay -->
+            <div class="flip-leaf" id="flip-leaf" aria-hidden="true">
+              <div class="flip-leaf-front">
+                <div class="flip-leaf-shadow"></div>
+              </div>
+              <div class="flip-leaf-back">
+                <div class="flip-leaf-shadow"></div>
+              </div>
+            </div>
 
-  <!-- ================= THE ROAST LOG ================= -->
-  <section class="section roast" id="track-record" aria-labelledby="track-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>The Roast Log<span class="eyebrow-rule" aria-hidden="true"></span></p>
-        <h2 id="track-title">Selected track record</h2>
-        <p class="section-lead">A concise timeline for resume review. Role titles and dates match the public version of my background. Open any card for the tasting notes.</p>
-      </div>
-      <div class="filter-row reveal" role="toolbar" aria-label="Filter selected experience">
-        <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-pill" type="button" data-filter="scratch" aria-pressed="false">Built From Scratch</button>
-        <button class="filter-pill" type="button" data-filter="technical" aria-pressed="false">Technical &amp; AI/ML</button>
-        <button class="filter-pill" type="button" data-filter="campus" aria-pressed="false">Campus &amp; Early Career</button>
-        <button class="filter-pill" type="button" data-filter="leadership" aria-pressed="false">Leadership</button>
-      </div>
+            <!-- ============ PAGE 1: HOUSE SPECIALS & EXECUTIVE SUMMARY ============ -->
+            <article class="binder-page is-active" id="bpage-0" role="tabpanel" aria-labelledby="btab-0" data-page-index="0">
+              <header class="page-head">
+                <span class="page-kicker">Page 01 &middot; House Specials &amp; Practice</span>
+                <h3>A recruiting leader hiring teams can trust with hard searches and the operating system behind them.</h3>
+              </header>
 
-      <ol class="roast-grid" id="roast-grid">
-        <li class="roast-card reveal" data-tags="scratch technical leadership">
-          <div class="roast-top"><span class="roast-lot">Lot 01</span><span class="roast-date">July 2026 to Present</span></div>
-          <p class="roast-origin">Origin <span aria-hidden="true">&middot;</span> Southern California</p>
-          <h3>Confidential Technology Companies | Corporate Recruiter (Contract), Southern California, July 2026 to Present</h3>
-          <ul class="roast-chips"><li>Built From Scratch</li><li>Technical &amp; AI/ML</li><li>Leadership</li></ul>
-          <details class="roast-notes">
-            <summary>Tasting notes</summary>
-            <p>Carrying 24+ evergreen reqs, rebuilding HR and recruiting for 2027 growth, reporting to the CEO and CFO, and leading 1 - 5 junior recruiters.</p>
-          </details>
-        </li>
-        <li class="roast-card reveal" data-tags="campus">
-          <div class="roast-top"><span class="roast-lot">Lot 02</span><span class="roast-date">Nov 2024 - May 2026</span></div>
-          <p class="roast-origin">Origin <span aria-hidden="true">&middot;</span> Campus and early career</p>
-          <h3>Top 10 U.S. Public Accounting Firm</h3>
-          <p class="roast-role">Campus and Early-Career Recruiter</p>
-          <ul class="roast-chips"><li>Campus &amp; Early Career</li></ul>
-          <details class="roast-notes">
-            <summary>Tasting notes</summary>
-            <p>Hired 10 - 30 interns per semester with about 70% conversion, and built 86+ university partnerships.</p>
-          </details>
-        </li>
-        <li class="roast-card reveal" data-tags="technical leadership">
-          <div class="roast-top"><span class="roast-lot">Lot 03</span><span class="roast-date">AI Training Project</span></div>
-          <p class="roast-origin">Origin <span aria-hidden="true">&middot;</span> High-volume screening</p>
-          <h3>Tesla</h3>
-          <p class="roast-role">High-Volume Technical Screening and Training</p>
-          <ul class="roast-chips"><li>Technical &amp; AI/ML</li><li>Leadership</li></ul>
-          <details class="roast-notes">
-            <summary>Tasting notes</summary>
-            <p>Reviewed 200+ resumes a day, ran 20+ screens a day, and trained recruiters on a high-volume technical screening process.</p>
-          </details>
-        </li>
-        <li class="roast-card reveal" data-tags="scratch">
-          <div class="roast-top"><span class="roast-lot">Lot 04</span><span class="roast-date">Startup recruiting builds</span></div>
-          <p class="roast-origin">Origin <span aria-hidden="true">&middot;</span> 0-to-1 infrastructure</p>
-          <h3>Acima and ILT Academy</h3>
-          <p class="roast-role">0-to-1 recruiting infrastructure</p>
-          <ul class="roast-chips"><li>Built From Scratch</li></ul>
-          <details class="roast-notes">
-            <summary>Tasting notes</summary>
-            <p>Built recruiting infrastructure from scratch and delivered about 50% faster time-to-hire.</p>
-          </details>
-        </li>
-        <li class="roast-card reveal" data-tags="scratch">
-          <div class="roast-top"><span class="roast-lot">Lot 05</span><span class="roast-date">Program build from scratch</span></div>
-          <p class="roast-origin">Origin <span aria-hidden="true">&middot;</span> Program build</p>
-          <h3>Thousand Pines</h3>
-          <p class="roast-role">Recruiting program build</p>
-          <ul class="roast-chips"><li>Built From Scratch</li></ul>
-          <details class="roast-notes">
-            <summary>Tasting notes</summary>
-            <p>Built the recruiting program from scratch and delivered about 50% faster time-to-hire.</p>
-          </details>
-        </li>
-        <li class="roast-card reveal" data-tags="campus">
-          <div class="roast-top"><span class="roast-lot">Lot 06</span><span class="roast-date">2015 - 2018</span></div>
-          <p class="roast-origin">Origin <span aria-hidden="true">&middot;</span> East Coast territory</p>
-          <h3>Liberty University</h3>
-          <p class="roast-role">East Coast Territory Recruiting</p>
-          <ul class="roast-chips"><li>Campus &amp; Early Career</li></ul>
-          <details class="roast-notes">
-            <summary>Tasting notes</summary>
-            <p>Recruited about 500 students a year across an East Coast territory.</p>
-          </details>
-        </li>
-      </ol>
-      <p class="filter-empty" id="filter-empty" hidden>No roles match this filter.</p>
+              <div class="page-practice-copy">
+                <p>
+                  Hiring managers, Heads of Talent, founders, and executives use this site alongside my resume. I work where a recruiter has to close roles and also build the machine: intake, structured rubrics, ATS workflows, dashboards, and reporting that leadership can use.
+                </p>
+                <p>
+                  My work covers Senior, Lead, and Staff Recruiter seats, Recruiting Manager and Director of Talent Acquisition roles, Campus and University Recruiting, and Entertainment and Tech Recruiting. The through line is simple: stand up a repeatable process, fill the roles, and show the numbers.
+                </p>
+              </div>
 
-      <div class="education reveal">
-        <p class="eyebrow eyebrow-left">Education</p>
-        <h3>B.A. in Psychology</h3>
-        <p>University of the Cumberlands</p>
-      </div>
-    </div>
-  </section>
+              <!-- House Specials 6 Verified Metrics Board -->
+              <div class="specials-board" aria-label="House specials: verified headline metrics">
+                <div class="specials-board-head">
+                  <span>Today on the Board</span>
+                  <span>Verified Record</span>
+                </div>
+                <ul class="specials-grid">
+                  <li><span class="sp-val">11+ yrs</span><span class="sp-lbl">Full-cycle recruiting</span></li>
+                  <li><span class="sp-val">3</span><span class="sp-lbl">0-to-1 programs built</span></li>
+                  <li><span class="sp-val">2 wks</span><span class="sp-lbl">Avg time to fill, ~50% faster</span></li>
+                  <li><span class="sp-val">20 / mo</span><span class="sp-lbl">Peak hires</span></li>
+                  <li><span class="sp-val">90%</span><span class="sp-lbl">Offer acceptance</span></li>
+                  <li><span class="sp-val">7</span><span class="sp-lbl">Direct reports</span></li>
+                </ul>
+              </div>
 
-  <!-- ================= ON THE BOARD ================= -->
-  <section class="section board-section" id="roles" aria-labelledby="roles-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow eyebrow-light"><span class="eyebrow-rule" aria-hidden="true"></span>On the Board<span class="eyebrow-rule" aria-hidden="true"></span></p>
-        <h2 id="roles-title">Role playbook menu</h2>
-        <p class="section-lead">Role families I have closed, grouped for hiring managers who need to see search range without a full resume walkthrough.</p>
-      </div>
-      <div class="menu-board reveal">
-        <div class="menu-board-frame">
-          <p class="menu-board-top"><span>Anderson Talent Advisory</span><span>Search Scope</span></p>
-          <div class="filter-row board-filters" role="toolbar" aria-label="Filter role families">
-            <button class="filter-pill is-active" type="button" data-role-filter="all" aria-pressed="true">All</button>
-            <button class="filter-pill" type="button" data-role-filter="engineering" aria-pressed="false">AI/ML &amp; Engineering</button>
-            <button class="filter-pill" type="button" data-role-filter="operations" aria-pressed="false">Operations &amp; Technical</button>
-            <button class="filter-pill" type="button" data-role-filter="gtm" aria-pressed="false">Go-to-Market &amp; Talent</button>
-            <button class="filter-pill" type="button" data-role-filter="campus" aria-pressed="false">Campus, Early Career &amp; Global</button>
-          </div>
-          <div class="board-list">
-            <article class="board-item" data-role="engineering">
-              <p class="board-num">01</p>
-              <div class="board-body">
-                <h3>AI/ML &amp; Engineering</h3>
-                <p>6+ AI/ML/LLM engineer searches closed in the past 12 months, plus Director of IT, process engineers, process integration and process control engineers, and photolithography and deposition engineers.</p>
+              <!-- Current Assignment Card -->
+              <div class="current-ticket-card">
+                <p class="ticket-kicker">Current Assignment</p>
+                <h4>Confidential Technology Companies | Corporate Recruiter (Contract), Southern California, July 2026 to Present</h4>
+                <ul class="ticket-bullets">
+                  <li>24+ concurrent evergreen reqs</li>
+                  <li>CEO and CFO reporting</li>
+                  <li>Leadership of 1 - 5 junior recruiters</li>
+                  <li>Rebuilding HR and recruiting for 2027 growth</li>
+                </ul>
+              </div>
+
+              <!-- Clickable Menu Index inside Page 1 -->
+              <div class="page1-menu-index">
+                <p class="index-label">Flip straight into a section</p>
+                <div class="index-cards">
+                  <button class="index-row" type="button" data-jump-page="1"><strong>02 The Roast Log</strong><span>6 verified roles &amp; tasting notes &rarr;</span></button>
+                  <button class="index-row" type="button" data-jump-page="2"><strong>03 House Menu</strong><span>5 capabilities &amp; Cold Start vs. Dialed In &rarr;</span></button>
+                  <button class="index-row" type="button" data-jump-page="3"><strong>04 On the Board</strong><span>4 approved role families &rarr;</span></button>
+                  <button class="index-row" type="button" data-jump-page="4"><strong>05 Listening Bar</strong><span>Video Version &amp; Career Journey Podcast &rarr;</span></button>
+                  <button class="index-row" type="button" data-jump-page="5"><strong>06 Grab a Coffee</strong><span>Direct email, phone &amp; LinkedIn &rarr;</span></button>
+                </div>
               </div>
             </article>
-            <article class="board-item" data-role="operations">
-              <p class="board-num">02</p>
-              <div class="board-body">
-                <h3>Operations &amp; Technical</h3>
-                <p>Equipment and production technicians, QC inspectors, and program managers.</p>
-              </div>
-            </article>
-            <article class="board-item" data-role="gtm">
-              <p class="board-num">03</p>
-              <div class="board-body">
-                <h3>Go-to-Market &amp; Talent</h3>
-                <p>Account development reps and corporate recruiters.</p>
-              </div>
-            </article>
-            <article class="board-item" data-role="campus">
-              <p class="board-num">04</p>
-              <div class="board-body">
-                <h3>Campus, Early Career &amp; Global</h3>
-                <p>About 5 years of campus and early-career recruiting, including about 500 students a year on a territory and 10 - 30 interns per semester, plus international recruiting experience hiring from the Philippines and managing globally distributed recruiting teams across time zones.</p>
-              </div>
-            </article>
-          </div>
-          <p class="menu-board-foot">Every search served fresh <span aria-hidden="true">&middot;</span> Ask the counter</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================= LISTENING BAR ================= -->
-  <section class="section listening" id="previews" aria-labelledby="previews-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>The Listening Bar &amp; Screening Room<span class="eyebrow-rule" aria-hidden="true"></span></p>
-        <h2 id="previews-title">Two previews, coming soon</h2>
-        <p class="section-lead">New ways to review the work: a video walkthrough of recruiting skills, and a podcast on the career journey behind the record.</p>
-      </div>
-      <div class="preview-grid">
-        <article class="preview-card reveal" id="video-preview">
-          <div class="preview-visual video-visual" aria-hidden="true">
-            <div class="reel">
-              <span class="reel-wheel reel-left"><span></span></span>
-              <span class="reel-wheel reel-right"><span></span></span>
-            </div>
-            <span class="film-strip"></span>
-            <span class="play-mark"></span>
-            <span class="preview-stamp">Coming Soon</span>
-          </div>
-          <p class="eyebrow eyebrow-left">Video Version (Coming Soon)</p>
-          <h3>A walkthrough of the recruiting work</h3>
-          <p>An upcoming video version of this practice will walk through my recruiting skills and body of work: program builds, technical and campus search, high-volume screening, and the reporting rhythm hiring leaders use. The film is in production. This page remains the complete written record in the meantime.</p>
-        </article>
-        <article class="preview-card reveal" id="podcast-preview">
-          <div class="preview-visual podcast-visual" aria-hidden="true">
-            <span class="vinyl"><span class="vinyl-label"></span></span>
-            <span class="tonearm"></span>
-            <span class="waveform">
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-            </span>
-            <span class="preview-stamp">Coming Soon</span>
-          </div>
-          <p class="eyebrow eyebrow-left">Career Journey Podcast (Coming Soon)</p>
-          <h3>Conversations on the path behind the work</h3>
-          <p>An upcoming podcast will follow my career journey, from campus recruiting and early-career pipelines to building hiring engines from scratch. Episodes will cover the searches, the team leadership, and the decisions behind 11+ years of talent acquisition work.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+            <!-- ============ PAGE 2: THE ROAST LOG (TRACK RECORD) ============ -->
+            <article class="binder-page" id="bpage-1" role="tabpanel" aria-labelledby="btab-1" data-page-index="1" hidden>
+              <header class="page-head">
+                <span class="page-kicker">Page 02 &middot; The Roast Log</span>
+                <h3>Selected track record</h3>
+                <p class="page-lead">A concise timeline for resume review. Role titles and dates match the public version of my background. Open any card for the tasting notes.</p>
+              </header>
 
-  <!-- ================= GRAB A COFFEE ================= -->
-  <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div class="counter-card reveal">
-        <div class="counter-copy">
-          <p class="eyebrow eyebrow-light eyebrow-left">Grab a Coffee</p>
-          <h2 id="contact-title">Pull up a chair at the counter</h2>
-          <p class="section-lead">If you are reviewing my resume for a Senior, Lead, or Staff Recruiter role, Recruiting Manager, Director of Talent Acquisition, Campus or University Recruiting, or Entertainment and Tech Recruiting, I would welcome a conversation.</p>
-          <div class="contact-actions">
-            <a class="btn btn-crema" href="mailto:ezrakeegananderson@gmail.com?subject=Conversation%20with%20Ezra%20Anderson">Email Ezra</a>
-            <a class="btn btn-outline-light" href="tel:+13859106755">Call 385-910-6755</a>
-            <a class="btn btn-outline-light" href="https://www.linkedin.com/in/ezra-anderson-89469756" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+              <div class="filter-bar" role="group" aria-label="Filter track record by theme">
+                <button class="filter-pill is-active" type="button" data-roast-filter="all">All</button>
+                <button class="filter-pill" type="button" data-roast-filter="scratch">Built From Scratch</button>
+                <button class="filter-pill" type="button" data-roast-filter="technical">Technical &amp; AI/ML</button>
+                <button class="filter-pill" type="button" data-roast-filter="campus">Campus &amp; Early Career</button>
+                <button class="filter-pill" type="button" data-roast-filter="leadership">Leadership</button>
+              </div>
+
+              <ol class="roast-list" id="roast-list">
+                <li class="roast-card" data-tags="scratch technical leadership">
+                  <div class="roast-top"><span class="roast-lot">Lot 01</span><span class="roast-date">July 2026 to Present</span></div>
+                  <p class="roast-origin">Origin &middot; Southern California</p>
+                  <h4>Confidential Technology Companies | Corporate Recruiter (Contract), Southern California, July 2026 to Present</h4>
+                  <ul class="roast-chips"><li>Built From Scratch</li><li>Technical &amp; AI/ML</li><li>Leadership</li></ul>
+                  <details class="roast-notes" open>
+                    <summary>Tasting notes</summary>
+                    <p>Carrying 24+ evergreen reqs, rebuilding HR and recruiting for 2027 growth, reporting to the CEO and CFO, and leading 1 - 5 junior recruiters.</p>
+                  </details>
+                </li>
+
+                <li class="roast-card" data-tags="campus">
+                  <div class="roast-top"><span class="roast-lot">Lot 02</span><span class="roast-date">Nov 2024 - May 2026</span></div>
+                  <p class="roast-origin">Origin &middot; Campus and early career</p>
+                  <h4>Top 10 U.S. Public Accounting Firm</h4>
+                  <p class="roast-role">Campus and Early-Career Recruiter</p>
+                  <ul class="roast-chips"><li>Campus &amp; Early Career</li></ul>
+                  <details class="roast-notes">
+                    <summary>Tasting notes</summary>
+                    <p>Hired 10 - 30 interns per semester with about 70% conversion, and built 86+ university partnerships.</p>
+                  </details>
+                </li>
+
+                <li class="roast-card" data-tags="technical leadership">
+                  <div class="roast-top"><span class="roast-lot">Lot 03</span><span class="roast-date">AI Training Project</span></div>
+                  <p class="roast-origin">Origin &middot; High-volume screening</p>
+                  <h4>Tesla</h4>
+                  <p class="roast-role">High-Volume Technical Screening and Training</p>
+                  <ul class="roast-chips"><li>Technical &amp; AI/ML</li><li>Leadership</li></ul>
+                  <details class="roast-notes">
+                    <summary>Tasting notes</summary>
+                    <p>Reviewed 200+ resumes a day, ran 20+ screens a day, and trained recruiters on a high-volume technical screening process.</p>
+                  </details>
+                </li>
+
+                <li class="roast-card" data-tags="scratch">
+                  <div class="roast-top"><span class="roast-lot">Lot 04</span><span class="roast-date">Startup recruiting builds</span></div>
+                  <p class="roast-origin">Origin &middot; 0-to-1 infrastructure</p>
+                  <h4>Acima and ILT Academy</h4>
+                  <p class="roast-role">0-to-1 recruiting infrastructure</p>
+                  <ul class="roast-chips"><li>Built From Scratch</li></ul>
+                  <details class="roast-notes">
+                    <summary>Tasting notes</summary>
+                    <p>Built recruiting infrastructure from scratch and delivered about 50% faster time-to-hire.</p>
+                  </details>
+                </li>
+
+                <li class="roast-card" data-tags="scratch">
+                  <div class="roast-top"><span class="roast-lot">Lot 05</span><span class="roast-date">Program build from scratch</span></div>
+                  <p class="roast-origin">Origin &middot; Program build</p>
+                  <h4>Thousand Pines</h4>
+                  <p class="roast-role">Recruiting program build</p>
+                  <ul class="roast-chips"><li>Built From Scratch</li></ul>
+                  <details class="roast-notes">
+                    <summary>Tasting notes</summary>
+                    <p>Built the recruiting program from scratch and delivered about 50% faster time-to-hire.</p>
+                  </details>
+                </li>
+
+                <li class="roast-card" data-tags="campus">
+                  <div class="roast-top"><span class="roast-lot">Lot 06</span><span class="roast-date">2015 - 2018</span></div>
+                  <p class="roast-origin">Origin &middot; East Coast territory</p>
+                  <h4>Liberty University</h4>
+                  <p class="roast-role">East Coast Territory Recruiting</p>
+                  <ul class="roast-chips"><li>Campus &amp; Early Career</li></ul>
+                  <details class="roast-notes">
+                    <summary>Tasting notes</summary>
+                    <p>Recruited about 500 students a year across an East Coast territory.</p>
+                  </details>
+                </li>
+              </ol>
+
+              <p class="empty-note" id="roast-empty" hidden>No roles match this filter.</p>
+
+              <div class="edu-strip">
+                <span class="edu-badge">Education</span>
+                <strong>B.A. in Psychology</strong>
+                <span>University of the Cumberlands</span>
+              </div>
+            </article>
+
+            <!-- ============ PAGE 3: HOUSE MENU (5 CAPABILITIES + ENGINE) ============ -->
+            <article class="binder-page" id="bpage-2" role="tabpanel" aria-labelledby="btab-2" data-page-index="2" hidden>
+              <header class="page-head">
+                <span class="page-kicker">Page 03 &middot; House Menu</span>
+                <h3>Five ways I help hiring teams</h3>
+                <p class="page-lead">Practical skills for teams that need a builder, a closer, and a clear operator in the same seat. Choose a pour to see the deliverables, operating cadence, and outcomes.</p>
+              </header>
+
+              <!-- 5 Capabilities Menu Selector -->
+              <div class="cap-selector" role="tablist" aria-label="Recruiting capabilities">
+                <button class="cap-tab is-active" type="button" role="tab" id="cap-tab-0" aria-selected="true" aria-controls="cap-panel-0" data-cap="0">
+                  <span class="cap-num">01</span><span class="cap-name">0-to-1 Program Builds</span><span class="cap-dots" aria-hidden="true"></span><span class="cap-tag">Signature</span>
+                </button>
+                <button class="cap-tab" type="button" role="tab" id="cap-tab-1" aria-selected="false" aria-controls="cap-panel-1" data-cap="1" tabindex="-1">
+                  <span class="cap-num">02</span><span class="cap-name">Technical, AI/ML and Executive Search</span><span class="cap-dots" aria-hidden="true"></span><span class="cap-tag">Single origin</span>
+                </button>
+                <button class="cap-tab" type="button" role="tab" id="cap-tab-2" aria-selected="false" aria-controls="cap-panel-2" data-cap="2" tabindex="-1">
+                  <span class="cap-num">03</span><span class="cap-name">Campus and Early-Career</span><span class="cap-dots" aria-hidden="true"></span><span class="cap-tag">Slow grown</span>
+                </button>
+                <button class="cap-tab" type="button" role="tab" id="cap-tab-3" aria-selected="false" aria-controls="cap-panel-3" data-cap="3" tabindex="-1">
+                  <span class="cap-num">04</span><span class="cap-name">Screening and Operations</span><span class="cap-dots" aria-hidden="true"></span><span class="cap-tag">High volume</span>
+                </button>
+                <button class="cap-tab" type="button" role="tab" id="cap-tab-4" aria-selected="false" aria-controls="cap-panel-4" data-cap="4" tabindex="-1">
+                  <span class="cap-num">05</span><span class="cap-name">Global Team Leadership</span><span class="cap-dots" aria-hidden="true"></span><span class="cap-tag">House blend</span>
+                </button>
+              </div>
+
+              <!-- Capability Panels -->
+              <div class="cap-panels">
+                <div class="cap-panel is-active" id="cap-panel-0" role="tabpanel" aria-labelledby="cap-tab-0">
+                  <p class="cap-panel-kicker">No. 01 &middot; Signature pour</p>
+                  <h4>0-to-1 Recruiting Program Builds</h4>
+                  <p class="cap-summary">Built recruiting engines from scratch at Confidential Technology Companies, Acima, and Thousand Pines, cutting time-to-hire about 50% while establishing repeatable intake, structured rubrics, ATS workflows, and executive CEO and CFO reporting.</p>
+                  <div class="cap-cols">
+                    <div><h5>Deliverables</h5><ul><li>Repeatable intake and hiring-manager kickoff</li><li>Structured interview rubrics</li><li>ATS workflows from requisition to offer</li><li>CEO and CFO reporting packs</li></ul></div>
+                    <div><h5>Operating cadence</h5><ul><li>Stand up the process before scaling volume</li><li>Keep pipeline, speed, and quality visible to executives</li><li>Rebuild HR and recruiting for 2027 growth in the current assignment</li></ul></div>
+                    <div><h5>Outcomes</h5><ul><li>Three recruiting programs built from scratch</li><li>Time-to-hire cut about 50% on each build</li><li>24+ concurrent evergreen reqs in the current contract role</li></ul></div>
+                  </div>
+                </div>
+
+                <div class="cap-panel" id="cap-panel-1" role="tabpanel" aria-labelledby="cap-tab-1" hidden>
+                  <p class="cap-panel-kicker">No. 02 &middot; Single origin</p>
+                  <h4>Technical, AI/ML and Executive Search</h4>
+                  <p class="cap-summary">Closed 6+ AI/ML/LLM engineer searches in the past 12 months, plus Director of IT, process engineers, process integration and process control engineers, photolithography and deposition engineers, equipment and production technicians, QC inspectors, program managers, account development reps, and corporate recruiters.</p>
+                  <div class="cap-cols">
+                    <div><h5>Deliverables</h5><ul><li>AI/ML/LLM engineer search coverage</li><li>Director of IT and program manager searches</li><li>Process, photolithography, deposition, equipment, QC, and production hiring</li><li>Account development and corporate recruiter searches</li></ul></div>
+                    <div><h5>Operating cadence</h5><ul><li>Calibrate the scorecard with the hiring leader first</li><li>Run a tight technical screen, then a structured interview loop</li><li>Keep offer conversations moving to protect acceptance</li></ul></div>
+                    <div><h5>Outcomes</h5><ul><li>6+ AI/ML/LLM engineer searches closed in the past 12 months</li><li>Technical and corporate roles filled across the same search practice</li><li>90% offer acceptance rate on the high-volume hiring engine</li></ul></div>
+                  </div>
+                </div>
+
+                <div class="cap-panel" id="cap-panel-2" role="tabpanel" aria-labelledby="cap-tab-2" hidden>
+                  <p class="cap-panel-kicker">No. 03 &middot; Slow grown</p>
+                  <h4>Campus and Early-Career Recruiting</h4>
+                  <p class="cap-summary">About 5 years of university pipeline work, including 86+ professor and faculty partnerships, about 500 students a year across an East Coast territory at Liberty University (2015 - 2018), and 10 - 30 interns per semester with about 70% conversion at a Top 10 U.S. Public Accounting Firm (Nov 2024 - May 2026).</p>
+                  <div class="cap-cols">
+                    <div><h5>Deliverables</h5><ul><li>Professor and faculty partnership network</li><li>Territory campus pipeline and student outreach</li><li>Internship slate by semester</li><li>Conversion path from intern to full-time hire</li></ul></div>
+                    <div><h5>Operating cadence</h5><ul><li>Build faculty relationships before the recruiting season</li><li>Keep a steady student pipeline across the territory</li><li>Review intern performance against a conversion plan</li></ul></div>
+                    <div><h5>Outcomes</h5><ul><li>86+ professor and faculty partnerships</li><li>About 500 students a year on the East Coast territory</li><li>10 - 30 interns per semester with about 70% conversion</li></ul></div>
+                  </div>
+                </div>
+
+                <div class="cap-panel" id="cap-panel-3" role="tabpanel" aria-labelledby="cap-tab-3" hidden>
+                  <p class="cap-panel-kicker">No. 04 &middot; High volume</p>
+                  <h4>High-Volume Screening and Recruiting Operations</h4>
+                  <p class="cap-summary">Led Tesla AI training project screening, reviewing 200+ resumes a day and running 20+ screening calls a day, plus recruiter training. Built 20+ live recruiting dashboards and daily executive presentations.</p>
+                  <div class="cap-cols">
+                    <div><h5>Deliverables</h5><ul><li>High-volume resume review and screen process</li><li>Recruiter training for the screening standard</li><li>20+ live recruiting dashboards</li><li>Daily executive presentations</li></ul></div>
+                    <div><h5>Operating cadence</h5><ul><li>200+ resumes reviewed a day</li><li>20+ screening calls a day</li><li>Daily reporting so leaders can see throughput and quality</li></ul></div>
+                    <div><h5>Outcomes</h5><ul><li>20 hires a month with a 2-week average time to fill</li><li>90% offer acceptance rate</li><li>A trained screening bench that can hold the daily volume</li></ul></div>
+                  </div>
+                </div>
+
+                <div class="cap-panel" id="cap-panel-4" role="tabpanel" aria-labelledby="cap-tab-4" hidden>
+                  <p class="cap-panel-kicker">No. 05 &middot; House blend</p>
+                  <h4>Global and Distributed Team Leadership</h4>
+                  <p class="cap-summary">Managed up to 7 direct reports, mentored teams of 1 - 5 junior recruiters, led globally distributed recruiting teams across time zones, and executed international hiring, including the Philippines.</p>
+                  <div class="cap-cols">
+                    <div><h5>Deliverables</h5><ul><li>Direct leadership of up to 7 recruiters</li><li>Mentorship for teams of 1 - 5 junior recruiters</li><li>Coverage plans across time zones</li><li>International hiring execution, including the Philippines</li></ul></div>
+                    <div><h5>Operating cadence</h5><ul><li>Set the weekly req load and quality bar</li><li>Coach junior recruiters on intake, screens, and close</li><li>Keep distributed teams aligned across time zones</li></ul></div>
+                    <div><h5>Outcomes</h5><ul><li>7 direct reports led</li><li>Junior recruiters developed into a working bench</li><li>International hiring completed across distributed teams</li></ul></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dark Letterboard: Cold Start vs. Dialed In -->
+              <div class="engine-board" aria-label="The 0-to-1 Hiring Engine: Cold Start versus Dialed In">
+                <div class="engine-head">
+                  <div>
+                    <p class="engine-eyebrow">The 0-to-1 Hiring Engine</p>
+                    <h4>Cold Start vs. Dialed In</h4>
+                  </div>
+                  <div class="engine-toggle" role="tablist" aria-label="Hiring engine view">
+                    <button class="engine-tab" type="button" role="tab" id="engine-tab-baseline" aria-selected="false" tabindex="-1" data-engine="baseline">Cold Start (Before)</button>
+                    <button class="engine-tab is-active" type="button" role="tab" id="engine-tab-program" aria-selected="true" data-engine="program">Dialed In (With My Program)</button>
+                  </div>
+                </div>
+
+                <p class="engine-kicker" id="engine-kicker">Dialed In: With Ezra's Program</p>
+
+                <div class="engine-rows">
+                  <div class="engine-row">
+                    <div class="engine-meta"><p class="engine-label">Time to fill</p><p class="engine-note">2-week average after the program is built. The baseline is about twice that pace, consistent with the verified cut of roughly 50%.</p></div>
+                    <p class="engine-value" data-baseline="~4 weeks" data-program="2 weeks">2 weeks</p>
+                    <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="100" data-program="50" style="--w:50%"></span></div>
+                  </div>
+                  <div class="engine-row">
+                    <div class="engine-meta"><p class="engine-label">Hiring velocity</p><p class="engine-note">Standing monthly close rate once the engine is running.</p></div>
+                    <p class="engine-value" data-baseline="Unbuilt pace" data-program="20 / month">20 / month</p>
+                    <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="28" data-program="100" style="--w:100%"></span></div>
+                  </div>
+                  <div class="engine-row">
+                    <div class="engine-meta"><p class="engine-label">Offer acceptance</p><p class="engine-note">Verified acceptance rate on the high-volume hiring engine.</p></div>
+                    <p class="engine-value" data-baseline="No set rate" data-program="90%">90%</p>
+                    <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="22" data-program="90" style="--w:90%"></span></div>
+                  </div>
+                  <div class="engine-row">
+                    <div class="engine-meta"><p class="engine-label">Direct reports</p><p class="engine-note">Recruiting bench led once the program is staffed.</p></div>
+                    <p class="engine-value" data-baseline="No bench yet" data-program="7">7</p>
+                    <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="12" data-program="70" style="--w:70%"></span></div>
+                  </div>
+                  <div class="engine-row">
+                    <div class="engine-meta"><p class="engine-label">Evergreen reqs</p><p class="engine-note">Concurrent open requisitions carried in the current assignment.</p></div>
+                    <p class="engine-value" data-baseline="Ad hoc load" data-program="24+">24+</p>
+                    <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="18" data-program="96" style="--w:96%"></span></div>
+                  </div>
+                  <div class="engine-row">
+                    <div class="engine-meta"><p class="engine-label">Recruiting dashboards</p><p class="engine-note">Live operating views used for daily executive reporting.</p></div>
+                    <p class="engine-value" data-baseline="No live set" data-program="20+">20+</p>
+                    <div class="engine-track" aria-hidden="true"><span class="engine-bar" data-baseline="10" data-program="88" style="--w:88%"></span></div>
+                  </div>
+                </div>
+                <p class="engine-source">Program figures are the verified results. Baseline time to fill is shown as about twice the 2-week average, matching the verified cut of roughly 50%. Other baseline rows describe the unbuilt state of a 0-to-1 program.</p>
+              </div>
+            </article>
+
+            <!-- ============ PAGE 4: ON THE BOARD (ROLE PLAYBOOK) ============ -->
+            <article class="binder-page" id="bpage-3" role="tabpanel" aria-labelledby="btab-3" data-page-index="3" hidden>
+              <header class="page-head">
+                <span class="page-kicker">Page 04 &middot; On the Board</span>
+                <h3>Role playbook menu</h3>
+                <p class="page-lead">Role families I have closed, grouped for hiring managers who need to see search range without a full resume walkthrough.</p>
+              </header>
+
+              <div class="filter-bar" role="group" aria-label="Filter role families">
+                <button class="filter-pill is-active" type="button" data-role-filter="all">All</button>
+                <button class="filter-pill" type="button" data-role-filter="aiml">AI/ML &amp; Engineering</button>
+                <button class="filter-pill" type="button" data-role-filter="ops">Operations &amp; Technical</button>
+                <button class="filter-pill" type="button" data-role-filter="gtm">Go-to-Market &amp; Talent</button>
+                <button class="filter-pill" type="button" data-role-filter="campus">Campus, Early Career &amp; Global</button>
+              </div>
+
+              <ol class="role-board-list" id="role-board-list">
+                <li class="role-board-item" data-role-cat="aiml">
+                  <span class="rb-num">01</span>
+                  <div>
+                    <h4>AI/ML &amp; Engineering</h4>
+                    <p>6+ AI/ML/LLM engineer searches closed in the past 12 months, plus Director of IT, process engineers, process integration and process control engineers, and photolithography and deposition engineers.</p>
+                  </div>
+                </li>
+                <li class="role-board-item" data-role-cat="ops">
+                  <span class="rb-num">02</span>
+                  <div>
+                    <h4>Operations &amp; Technical</h4>
+                    <p>Equipment and production technicians, QC inspectors, and program managers.</p>
+                  </div>
+                </li>
+                <li class="role-board-item" data-role-cat="gtm">
+                  <span class="rb-num">03</span>
+                  <div>
+                    <h4>Go-to-Market &amp; Talent</h4>
+                    <p>Account development reps and corporate recruiters.</p>
+                  </div>
+                </li>
+                <li class="role-board-item" data-role-cat="campus">
+                  <span class="rb-num">04</span>
+                  <div>
+                    <h4>Campus, Early Career &amp; Global</h4>
+                    <p>About 5 years of campus and early-career recruiting, including about 500 students a year on a territory and 10 - 30 interns per semester, plus international recruiting experience hiring from the Philippines and managing globally distributed recruiting teams across time zones.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <p class="board-foot-note">Anderson Talent Advisory Search Scope &middot; Every search served fresh &middot; Ask the counter</p>
+            </article>
+
+            <!-- ============ PAGE 5: LISTENING BAR & SCREENING ROOM ============ -->
+            <article class="binder-page" id="bpage-4" role="tabpanel" aria-labelledby="btab-4" data-page-index="4" hidden>
+              <header class="page-head">
+                <span class="page-kicker">Page 05 &middot; The Listening Bar &amp; Screening Room</span>
+                <h3>Two previews, coming soon</h3>
+                <p class="page-lead">New ways to review the work: a video walkthrough of recruiting skills, and a podcast on the career journey behind the record.</p>
+              </header>
+
+              <div class="preview-cards">
+                <section class="preview-card">
+                  <div class="preview-art" aria-hidden="true">
+                    <svg viewBox="0 0 88 88" width="76" height="76">
+                      <circle class="reel-spin" cx="44" cy="44" r="36" fill="#1B4D3E" stroke="#DDA148" stroke-width="2.4"/>
+                      <circle cx="44" cy="44" r="10" fill="#F7EEDB"/>
+                      <circle cx="44" cy="22" r="6" fill="#141A18"/>
+                      <circle cx="44" cy="66" r="6" fill="#141A18"/>
+                      <circle cx="22" cy="44" r="6" fill="#141A18"/>
+                      <circle cx="66" cy="44" r="6" fill="#141A18"/>
+                    </svg>
+                  </div>
+                  <div class="preview-copy">
+                    <span class="coming-stamp">Coming Soon</span>
+                    <h4>Video Version (Coming Soon)</h4>
+                    <p class="preview-sub">A walkthrough of the recruiting work</p>
+                    <p>An upcoming video version of this practice will walk through my recruiting skills and body of work: program builds, technical and campus search, high-volume screening, and the reporting rhythm hiring leaders use. The film is in production. This page remains the complete written record in the meantime.</p>
+                  </div>
+                </section>
+
+                <section class="preview-card">
+                  <div class="preview-art" aria-hidden="true">
+                    <svg viewBox="0 0 88 88" width="76" height="76">
+                      <circle cx="44" cy="44" r="36" fill="#1C130E" stroke="#DDA148" stroke-width="2.4"/>
+                      <circle cx="44" cy="44" r="24" fill="none" stroke="#F7EEDB" stroke-opacity="0.22" stroke-width="1.5"/>
+                      <circle cx="44" cy="44" r="13" fill="#C84B31"/>
+                      <circle cx="44" cy="44" r="3.5" fill="#F7EEDB"/>
+                      <g class="wave-bars" fill="#DDA148">
+                        <rect x="26" y="72" width="4" height="10" rx="2"/>
+                        <rect x="34" y="68" width="4" height="14" rx="2"/>
+                        <rect x="42" y="65" width="4" height="17" rx="2"/>
+                        <rect x="50" y="69" width="4" height="13" rx="2"/>
+                        <rect x="58" y="73" width="4" height="9" rx="2"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="preview-copy">
+                    <span class="coming-stamp">Coming Soon</span>
+                    <h4>Career Journey Podcast (Coming Soon)</h4>
+                    <p class="preview-sub">Conversations on the path behind the work</p>
+                    <p>An upcoming podcast will follow my career journey, from campus recruiting and early-career pipelines to building hiring engines from scratch. Episodes will cover the searches, the team leadership, and the decisions behind 11+ years of talent acquisition work.</p>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <!-- ============ PAGE 6: GRAB A COFFEE (CONTACT COUNTER) ============ -->
+            <article class="binder-page" id="bpage-5" role="tabpanel" aria-labelledby="btab-5" data-page-index="5" hidden>
+              <header class="page-head">
+                <span class="page-kicker">Page 06 &middot; Grab a Coffee</span>
+                <h3>Pull up a chair at the counter</h3>
+                <p class="page-lead">If you are reviewing my resume for a Senior, Lead, or Staff Recruiter role, Recruiting Manager, Director of Talent Acquisition, Campus or University Recruiting, or Entertainment and Tech Recruiting, I would welcome a conversation.</p>
+              </header>
+
+              <div class="contact-cta-row">
+                <a class="cta-btn cta-primary" href="mailto:ezrakeegananderson@gmail.com">Email Ezra</a>
+                <a class="cta-btn cta-outline" href="tel:+13859106755">Call 385-910-6755</a>
+                <a class="cta-btn cta-outline" href="https://www.linkedin.com/in/ezra-anderson-89469756" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+              </div>
+
+              <div class="order-receipt">
+                <div class="receipt-head">
+                  <strong>Anderson Talent Advisory</strong>
+                  <span>Order for: Conversation</span>
+                </div>
+                <dl class="receipt-dl">
+                  <div>
+                    <dt>Location</dt>
+                    <dd>Southern California (Santa Barbara / Los Angeles / Remote US)</dd>
+                  </div>
+                  <div>
+                    <dt>Email</dt>
+                    <dd class="receipt-action-dd">
+                      <a href="mailto:ezrakeegananderson@gmail.com">ezrakeegananderson@gmail.com</a>
+                      <button class="copy-btn" type="button" id="copy-email" data-copy="ezrakeegananderson@gmail.com" data-label="Email">Copy Email</button>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Phone</dt>
+                    <dd class="receipt-action-dd">
+                      <a href="tel:+13859106755">385-910-6755</a>
+                      <button class="copy-btn" type="button" id="copy-phone" data-copy="385-910-6755" data-label="Phone">Copy Phone</button>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>LinkedIn</dt>
+                    <dd><a href="https://www.linkedin.com/in/ezra-anderson-89469756" rel="noopener noreferrer" target="_blank">linkedin.com/in/ezra-anderson-89469756</a></dd>
+                  </div>
+                </dl>
+                <p class="receipt-foot">Thank you &middot; Talk soon</p>
+              </div>
+            </article>
+
+            <!-- CORNER PAGE CURL BUTTON -->
+            <button class="page-curl-btn" id="page-curl-next" type="button" aria-label="Turn to next binder page" title="Turn to next page">
+              <span>Turn Page &rarr;</span>
+            </button>
           </div>
-        </div>
-        <div class="receipt">
-          <p class="receipt-head">Anderson Talent Advisory<span>Order for: Conversation</span></p>
-          <dl>
-            <div>
-              <dt>Location</dt>
-              <dd>Southern California (Santa Barbara / Los Angeles / Remote US)</dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd>
-                <a href="mailto:ezrakeegananderson@gmail.com">ezrakeegananderson@gmail.com</a>
-                <button class="copy-btn" type="button" id="copy-email" data-copy="ezrakeegananderson@gmail.com" data-label="Email">Copy Email</button>
-              </dd>
-            </div>
-            <div>
-              <dt>Phone</dt>
-              <dd>
-                <a href="tel:+13859106755">385-910-6755</a>
-                <button class="copy-btn" type="button" id="copy-phone" data-copy="385-910-6755" data-label="Phone">Copy Phone</button>
-              </dd>
-            </div>
-            <div>
-              <dt>LinkedIn</dt>
-              <dd><a href="https://www.linkedin.com/in/ezra-anderson-89469756" rel="noopener noreferrer" target="_blank">linkedin.com/in/ezra-anderson-89469756</a></dd>
-            </div>
-          </dl>
-          <p class="receipt-foot">Thank you <span aria-hidden="true">&middot;</span> Talk soon</p>
         </div>
       </div>
     </div>
@@ -784,8 +991,10 @@
     <p class="footer-brand">Anderson Talent Advisory</p>
     <p>Ezra Anderson | Talent Acquisition &amp; Recruiting Leadership</p>
     <p>Southern California | Santa Barbara, Los Angeles, and Remote US</p>
-    <button class="footer-replay" id="replay-brew" type="button">Replay Brew</button>
-    <a class="footer-top" href="#top">Back to the counter &uarr;</a>
+    <div class="footer-actions">
+      <button class="footer-btn" id="footer-replay-intro" type="button">Replay Intro</button>
+      <a class="footer-top" href="#top">Back to the table &uarr;</a>
+    </div>
   </div>
 </footer>
 

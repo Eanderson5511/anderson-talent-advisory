@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Video Upload Studio | Anderson Talent Advisory</title>
+  <meta name="description" content="Private video upload studio for Anderson Talent Advisory." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="Anderson Talent Advisory public site">
+        <span class="brand-mark" aria-hidden="true">ATA</span>
+        <span class="brand-text"><strong>Anderson Talent Advisory</strong><small>Video Upload Studio</small></span>
+      </a>
+      <nav class="topnav" aria-label="Jump to public sites">
+        <a class="nav-link" href="../">Public Site -&gt;</a>
+        <a class="nav-link" href="../phone/">Smartphone Edition -&gt;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">Private Studio &middot; Not Linked From the Public Site</p>
+      <h1>Add videos to your Listening Bar</h1>
+      <p class="hero-lead">Build your video list here, preview it exactly as hiring managers will see it, then publish it to <code>videos.json</code>. Published videos appear on both the Coffee Shop site and the Smartphone edition, right above the "Coming Soon" cards.</p>
+      <ol class="steps">
+        <li><span>1</span>Add a video</li>
+        <li><span>2</span>Preview and arrange</li>
+        <li><span>3</span>Publish live</li>
+      </ol>
+    </section>
+
+    <div class="layout">
+      <!-- ============ ADD / EDIT FORM ============ -->
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">Add a New Video</h2>
+          <span class="edit-pill" id="edit-pill" hidden>Editing</span>
+        </div>
+
+        <form id="video-form" novalidate>
+          <label class="field">
+            <span>Title <em>*</em></span>
+            <input type="text" id="f-title" maxlength="120" placeholder="e.g. Video Resume Walkthrough" required />
+          </label>
+
+          <div class="field">
+            <span id="label-caption">Label / Category</span>
+            <div class="chips" role="group" aria-labelledby="label-caption" id="label-chips">
+              <button type="button" class="chip" data-label="Video Resume">Video Resume</button>
+              <button type="button" class="chip" data-label="Podcast">Podcast</button>
+              <button type="button" class="chip" data-label="Recruiting Walkthrough">Recruiting Walkthrough</button>
+              <button type="button" class="chip" data-label="Interview Clip">Interview Clip</button>
+            </div>
+            <input type="text" id="f-label" maxlength="40" placeholder="Or type a custom label" aria-label="Custom label or category" />
+          </div>
+
+          <label class="field">
+            <span>Short Description</span>
+            <textarea id="f-desc" rows="3" maxlength="400" placeholder="One or two sentences about what this video covers"></textarea>
+          </label>
+
+          <div class="field">
+            <span>Video Source</span>
+            <div class="seg" role="tablist" aria-label="Video source">
+              <button type="button" class="seg-btn is-active" id="src-tab-url" role="tab" aria-selected="true" aria-controls="src-url">Video URL</button>
+              <button type="button" class="seg-btn" id="src-tab-file" role="tab" aria-selected="false" aria-controls="src-file">Upload File</button>
+            </div>
+          </div>
+
+          <div id="src-url" role="tabpanel">
+            <label class="field">
+              <span>Video URL (hosted video link, such as Vimeo, or a direct .mp4 link)</span>
+              <input type="url" id="f-url" inputmode="url" autocomplete="off" placeholder="https://..." />
+            </label>
+          </div>
+
+          <div id="src-file" role="tabpanel" hidden>
+            <label class="drop" id="drop">
+              <input type="file" id="f-file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" />
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="drop-text"><strong>Drop a video here</strong> or tap to choose (.mp4, .webm, .mov)</span>
+            </label>
+            <p class="file-picked" id="file-picked" hidden></p>
+            <p class="hint">Uploaded files preview instantly in this browser. To publish an uploaded file for everyone, connect GitHub below (small files, under 20 MB), or host the video online and paste its link instead.</p>
+          </div>
+
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="save-btn">Add Video</button>
+            <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ PREVIEW + LIST ============ -->
+      <section class="panel" aria-labelledby="preview-title">
+        <div class="panel-head">
+          <h2 id="preview-title">Live Preview</h2>
+          <span class="count-pill" id="count-pill">0 videos</span>
+        </div>
+        <p class="hint preview-hint">This is how your video cards will look to hiring managers, followed by the "Coming Soon" cards.</p>
+
+        <div class="preview-stage" id="preview-stage">
+          <div class="pv-published" id="pv-published"></div>
+          <div class="pv-soon-grid">
+            <article class="pv-soon">
+              <span class="pv-stamp">Coming Soon</span>
+              <h4>Video Version of Resume - Coming Soon</h4>
+              <p>A walkthrough of the recruiting work</p>
+            </article>
+            <article class="pv-soon">
+              <span class="pv-stamp">Coming Soon</span>
+              <h4>Career Journey Podcast - Coming Soon</h4>
+              <p>Conversations on the path behind the work</p>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="subhead">Manage Videos</h3>
+        <ol class="manage-list" id="manage-list"></ol>
+        <p class="empty-note" id="empty-note">No videos yet. Add one on the left and it will appear here.</p>
+
+        <div class="btn-row manage-tools">
+          <button type="button" class="btn btn-ghost btn-sm" id="load-live">Reload from Live Site</button>
+          <button type="button" class="btn btn-ghost btn-sm btn-danger" id="clear-all">Clear All</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ PUBLISH ============ -->
+    <section class="panel publish" aria-labelledby="publish-title">
+      <div class="panel-head">
+        <h2 id="publish-title">Publish to Live Public Site</h2>
+      </div>
+
+      <div class="publish-grid">
+        <div class="publish-card">
+          <p class="option-label">Way 1 &middot; Zero Setup</p>
+          <h3>Copy and paste into GitHub</h3>
+          <p class="hint">Copy the JSON, open <code>videos.json</code> on GitHub, select everything, paste, and click "Commit changes". The public sites update in a minute or two, free.</p>
+          <textarea id="json-out" class="json-out" rows="9" readonly spellcheck="false" aria-label="videos.json content"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="copy-json">Copy videos.json</button>
+            <a class="btn btn-outline" id="open-github" href="https://github.com/Eanderson5511/anderson-talent-advisory/edit/main/videos.json" target="_blank" rel="noopener noreferrer">Open videos.json on GitHub to Paste &amp; Commit -&gt;</a>
+          </div>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="publish-card">
+          <p class="option-label">Way 2 &middot; One Tap</p>
+          <h3>Publish directly with GitHub</h3>
+          <details class="connect" id="connect-box">
+            <summary>Connect GitHub for 1-Tap Publish</summary>
+            <div class="connect-body">
+              <p class="hint">Paste a GitHub Personal Access Token that can edit contents of <code>Eanderson5511/anderson-talent-advisory</code> (fine-grained token with "Contents: Read and write", or a classic token with the "repo" scope). It is saved only in this browser's storage and never written into the site code.</p>
+              <label class="field">
+                <span>GitHub Personal Access Token</span>
+                <input type="password" id="gh-token" autocomplete="off" spellcheck="false" placeholder="Paste token here" />
+              </label>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm" id="save-token">Save Token in This Browser</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="forget-token">Forget Token</button>
+              </div>
+            </div>
+          </details>
+          <p class="token-state" id="token-state">GitHub not connected.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-brass" id="publish-live">Publish Live to Website</button>
+          </div>
+          <p class="status" id="publish-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="studio-foot">
+      <a href="../">Public Site</a> &middot; <a href="../phone/">Smartphone Edition</a>
+      <p>Anderson Talent Advisory &middot; Video Upload Studio</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./studio.js" defer></script>
+</body>
+</html>
